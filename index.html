@@ -193,7 +193,7 @@ function addWorldUI(){
  const head=document.querySelector('.scenehead');
  if(head&&!$('v04WorldInfo')){const p=document.createElement('div');p.id='v04WorldInfo';p.className='sub';head.appendChild(p);}
  const nav=document.querySelector('.bottom-nav');
- if(nav&&!$('v04DungeonBtn')){const b=document.createElement('button');b.className='nav-btn';b.id='v04DungeonBtn';b.innerHTML='<span class="ico">⚒️</span><span>Подземелье</span>';b.onclick=dungeonUI;nav.appendChild(b);}
+ if(nav&&!$('navDungeon')){const b=document.createElement('button');b.className='nav-btn';b.id='v04DungeonBtn';b.innerHTML='<span class="ico">⚒️</span><span>Подземелье</span>';b.onclick=dungeonUI;nav.appendChild(b);}
  const hud=document.querySelector('.top-hud');
  if(hud&&!$('v04LevelChip')){const c=document.createElement('div');c.id='v04LevelChip';c.className='hud-chip';c.innerHTML='<strong>Время и мир</strong><div id="v04ClockLabel" class="sub"></div>';hud.appendChild(c);}
 }
@@ -282,11 +282,11 @@ addWorldUI();v04Clock();update();
 
 <!-- ELDORIA_040_TAP_MOVE_POLY -->
 <style>
-.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .nav-btn{font-size:10px}
 #navDungeon{border-color:#b89a5c;background:linear-gradient(180deg,#655337,#30271e)}
 #world{touch-action:pan-x pan-y;cursor:crosshair}
-@media(max-width:390px){.bottom-nav{gap:4px;padding-left:4px;padding-right:4px}.nav-btn{font-size:9px}.nav-btn .ico{font-size:18px}}
+@media(max-width:390px){.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding-left:3px;padding-right:3px}.nav-btn{font-size:9px}.nav-btn .ico{font-size:18px}}
 </style>
 <script>
 (()=>{
