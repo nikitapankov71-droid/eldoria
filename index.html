@@ -120,6 +120,7 @@ $('save').onclick=()=>{localStorage.setItem('eldoria031',JSON.stringify({hero,re
 <script>
 (()=>{
 'use strict';
+if(!regions.some(r=>r.name==='Старые катакомбы'))regions.push({name:'Старые катакомбы',desc:'Подземный лабиринт',ground:'#4a4b58',level:2,unlocked:false});
 const v04={ticks:0,minutes:480,weather:'Ясно',dungeon:false,dungeonDepth:1,attributePoints:0,attributes:{Сила:1,Ловкость:1,Интеллект:1,Выносливость:1},skills:{'Мощный удар':0,'Меткость':0,'Живучесть':0},quest:{herbs:0,depth:0},lastNpcMove:0};
 const v04BaseUpdate=update;
 const v04BaseDraw=draw;
@@ -162,7 +163,7 @@ function v04EffectiveStats(){
 }
 update=function(){
  v04BaseUpdate();
- const el=$('v04WorldInfo');
+ const el=$('v04ClockLabel');
  if(el)el.textContent=(v04.minutes>=1200||v04.minutes<360?'🌙 Ночь':v04.minutes<480?'🌅 Рассвет':v04.minutes<1080?'☀️ День':'🌇 Вечер')+' · '+v04.weather;
 };
 checkLevel=function(){
@@ -175,13 +176,13 @@ function addWorldUI(){
  const nav=document.querySelector('.bottom-nav');
  if(nav&&!$('v04DungeonBtn')){const b=document.createElement('button');b.className='nav-btn';b.id='v04DungeonBtn';b.innerHTML='<span class="ico">⚒️</span><span>Подземелье</span>';b.onclick=dungeonUI;nav.appendChild(b);}
  const hud=document.querySelector('.top-hud');
- if(hud&&!$('v04LevelChip')){const c=document.createElement('div');c.id='v04LevelChip';c.className='hud-chip';c.innerHTML='<strong>Характеристики</strong><div id="v04WorldInfo" class="sub"></div>';hud.appendChild(c);}
+ if(hud&&!$('v04LevelChip')){const c=document.createElement('div');c.id='v04LevelChip';c.className='hud-chip';c.innerHTML='<strong>Время и мир</strong><div id="v04ClockLabel" class="sub"></div>';hud.appendChild(c);}
 }
 function characterV04(){
  const a=v04.attributes;
- show('<h2>'+hero.name+' · уровень '+hero.level+'</h2><p class="sub">'+hero.race+' · '+hero.cls+' · очки распределения: <b>'+v04.attributePoints+'</b></p><div class="v04-statgrid">'+Object.keys(a).map(k=>'<div class="item"><b>'+k+'</b><p>Значение: '+a[k]+'</p><button onclick="v04Raise(\\''+k+'\\')" '+(v04.attributePoints<=0?'disabled':'')+'>Повысить +1</button></div>').join('')+'</div><div class="v04-note">Атака '+v04EffectiveStats().atk+' · Защита '+v04EffectiveStats().def+' · Макс. здоровье '+v04EffectiveStats().max+'</div><h3>Навыки</h3>'+Object.keys(v04.skills).map(k=>'<div class="item">'+k+': '+v04.skills[k]+'</div>').join(''));
+ show('<h2>'+hero.name+' · уровень '+hero.level+'</h2><p class="sub">'+hero.race+' · '+hero.cls+' · очки распределения: <b>'+v04.attributePoints+'</b></p><div class="v04-statgrid">'+Object.keys(a).map((k,i)=>'<div class="item"><b>'+k+'</b><p>Значение: '+a[k]+'</p><button onclick="v04Raise('+i+')" '+(v04.attributePoints<=0?'disabled':'')+'>Повысить +1</button></div>').join('')+'</div><div class="v04-note">Атака '+v04EffectiveStats().atk+' · Защита '+v04EffectiveStats().def+' · Макс. здоровье '+v04EffectiveStats().max+'</div><h3>Навыки</h3>'+Object.keys(v04.skills).map(k=>'<div class="item">'+k+': '+v04.skills[k]+'</div>').join(''));
 }
-window.v04Raise=k=>{if(v04.attributePoints<=0||!(k in v04.attributes))return;v04.attributes[k]++;v04.attributePoints--;if(k==='Выносливость'){hero.maxHp+=4;hero.hp+=4;}characterV04();update();};
+window.v04Raise=i=>{const k=Object.keys(v04.attributes)[i];if(v04.attributePoints<=0||!k)return;v04.attributes[k]++;v04.attributePoints--;if(k==='Выносливость'){hero.maxHp+=4;hero.hp+=4;}characterV04();update();};
 function npcV04UI(){
  const near=nearbyNPCs();
  if(!near.length){show('<h2>NPC поблизости</h2><p>Поблизости никого нет. Жители перемещаются по деревне в течение дня.</p>');return;}
@@ -198,7 +199,7 @@ function dungeonUI(){
  show('<h2>Старые катакомбы</h2><div class="v04-note v04-dungeon"><b>Подземелье · уровень опасности '+(hero.level+v04.dungeonDepth)+'</b><p>Под деревней обнаружен древний вход. Внутри темно, а из глубины доносится рычание.</p><p>Глубина: '+v04.dungeonDepth+' · найдено реликвий: '+v04.quest.depth+'</p></div><div class="v04-actions"><button onclick="v04EnterDungeon()">Спуститься ниже</button><button onclick="v04LeaveDungeon()">Вернуться на поверхность</button><button onclick="v04DungeonChest()">Обыскать зал</button></div>');
 }
 window.v04EnterDungeon=()=>{
- v04.dungeon=true;region=regions.length-1;hero.x=4;hero.y=4;
+ v04.dungeon=true;region=regions.findIndex(r=>r.name==='Старые катакомбы');hero.x=4;hero.y=4;
  log('Ты спустился в катакомбы, уровень '+v04.dungeonDepth+'.');
  close();update();
 };
@@ -213,19 +214,12 @@ window.v04DungeonChest=()=>{
 };
 function battleV04(){
  if(!battle)return;
- const b=battle,e=b.enemy;
- let cells='';
- for(let y=0;y<6;y++)for(let x=0;x<8;x++){
-  let cl='cell',sym='';
-  if(b.blocks.some(p=>p[0]===x&&p[1]===y)){cl+=' block';sym='▧';}
-  if(hero.x===x&&hero.y===y){cl+=' hero';sym='🛡️';}
-  if(e.x===x&&e.y===y){cl+=' foe';sym='👹';}
-  cells+='<button class="'+cl+'" onclick="selectCell('+x+','+y+')">'+sym+'</button>';
- }
- show('<h2>Тактическое сражение</h2><div class="battlehud"><div class="item"><b>'+hero.name+'</b><br>HP '+hero.hp+'/'+v04EffectiveStats().max+'<br>Движение: '+b.moves+'</div><div class="item"><b>'+e.name+'</b><br>HP '+e.hp+'/'+e.max+'<br>Атака '+e.atk+'</div></div><p class="sub">Перемещайся по клеткам. Выбери часть тела противника для точечного удара.</p><div class="battlegrid">'+cells+'</div><div class="v04-actions"><button onclick="v04Aim(\\'Голова\\')">Голова</button><button onclick="v04Aim(\\'Грудь\\')">Грудь</button><button onclick="v04Aim(\\'Руки\\')">Руки</button><button onclick="v04Aim(\\'Ноги\\')">Ноги</button></div><div class="actions"><button onclick="battleAttack(false)">Обычная атака</button><button onclick="v04SkillAttack()">Сильный удар</button><button onclick="battleGuard()">Защита</button><button onclick="battlePotion()">Зелье</button><button onclick="endTurn()">Завершить ход</button><button onclick="retreat()">Отступить</button></div><div class="v04-note">Цель атаки: <b id="v04AimLabel">Грудь</b></div>');
+ const b=battle,e=b.enemy;let cells='';
+ for(let y=0;y<6;y++)for(let x=0;x<8;x++){let cl='cell',sym='';if(b.blocks.some(p=>p[0]===x&&p[1]===y)){cl+=' block';sym='▧';}if(hero.x===x&&hero.y===y){cl+=' hero';sym='🛡️';}if(e.x===x&&e.y===y){cl+=' foe';sym='👹';}cells+='<button class="'+cl+'" onclick="selectCell('+x+','+y+')">'+sym+'</button>';}
+ show('<h2>Тактическое сражение</h2><div class="battlehud"><div class="item"><b>'+hero.name+'</b><br>HP '+hero.hp+'/'+v04EffectiveStats().max+'<br>Движение: '+b.moves+'</div><div class="item"><b>'+e.name+'</b><br>HP '+e.hp+'/'+e.max+'<br>Атака '+e.atk+'</div></div><p class="sub">Перемещайся по клеткам. Выбери часть тела противника для точечного удара.</p><div class="battlegrid">'+cells+'</div><div class="v04-actions"><button onclick="v04Aim(0)">Голова</button><button onclick="v04Aim(1)">Грудь</button><button onclick="v04Aim(2)">Руки</button><button onclick="v04Aim(3)">Ноги</button></div><div class="actions"><button onclick="battleAttack(false)">Обычная атака</button><button onclick="v04SkillAttack()">Сильный удар</button><button onclick="battleGuard()">Защита</button><button onclick="battlePotion()">Зелье</button><button onclick="endTurn()">Завершить ход</button><button onclick="retreat()">Отступить</button></div><div class="v04-note">Цель атаки: <b id="v04AimLabel">Грудь</b></div>');
 }
 v04.aim='Грудь';
-window.v04Aim=k=>{v04.aim=k;$('v04AimLabel').textContent=k;};
+window.v04Aim=i=>{v04.aim=['Голова','Грудь','Руки','Ноги'][i]||'Грудь';$('v04AimLabel').textContent=v04.aim;};
 window.v04SkillAttack=()=>{
  if(!battle||battle.turn!=='hero')return;
  const d=Math.abs(hero.x-battle.enemy.x)+Math.abs(hero.y-battle.enemy.y);
@@ -246,7 +240,7 @@ const v04OriginalWin=winBattle;
 winBattle=function(){
  const before=hero.level;
  v04OriginalWin();
- if(hero.level>before)v04.attributePoints+=(hero.level-before)*2;
+ 
  if(v04.dungeon&&Math.random()<.5){hero.inventory.push('Древняя реликвия');v04.quest.depth++;log('Выпала древняя реликвия!');}
  update();
 };
@@ -260,7 +254,7 @@ if(v04OldSave){
  try{const s=JSON.parse(v04OldSave);if(s.v04)Object.assign(v04,s.v04);if(s.v04&&s.v04.attributes)v04.attributes=Object.assign(v04.attributes,s.v04.attributes);if(s.hero)hero=s.hero;if(typeof s.region==='number')region=s.region;if(s.questState)questState=s.questState;if(s.roamingEnemies)roamingEnemies.splice(0,roamingEnemies.length,...s.roamingEnemies);if(s.log)$('log').innerHTML=s.log;$('create').classList.add('hidden');}catch(e){console.warn('Eldoria 0.4 save load failed',e);}
 }
 $('navNpc').onclick=npcV04UI;
-$('navMenu').onclick=()=>show('<h2>Меню приключения</h2><div class="v04-actions"><button onclick="characterUI()">Персонаж</button><button onclick="v04ShowCharacter()">Характеристики</button><button onclick="document.getElementById(\\'regions\\').click()">Карта регионов</button><button onclick="document.getElementById(\\'town\\').click()">Поселение</button><button onclick="v04DungeonOpen()">Подземелье</button><button onclick="document.getElementById(\\'save\\').click()">Сохранить</button></div>');
+$('navMenu').onclick=()=>show('<h2>Меню приключения</h2><div class="v04-actions"><button onclick="characterUI()">Персонаж</button><button onclick="v04ShowCharacter()">Характеристики</button><button onclick="document.getElementById(&quot;regions&quot;).click()">Карта регионов</button><button onclick="document.getElementById(&quot;town&quot;).click()">Поселение</button><button onclick="v04DungeonOpen()">Подземелье</button><button onclick="document.getElementById(&quot;save&quot;).click()">Сохранить</button></div>');
 window.v04ShowCharacter=characterV04;window.v04DungeonOpen=dungeonUI;
 addWorldUI();v04Clock();update();
 })();
