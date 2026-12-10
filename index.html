@@ -298,7 +298,8 @@ window.v04SkillAttack=()=>{
 };
 const v04OriginalStartBattle=startBattle;
 startBattle=function(){
- v04OriginalStartBattle();
+  if(region===0){log('В стартовой локации безопасно: противников здесь нет.');return;}
+  v04OriginalStartBattle();
  if(battle){battle.enemy.max+=v04.dungeon?20+v04.dungeonDepth*5:0;battle.enemy.hp=battle.enemy.max;battle.enemy.atk+=v04.dungeon?5+v04.dungeonDepth:0;battleUI();}
 };
 battleUI=battleV04;
