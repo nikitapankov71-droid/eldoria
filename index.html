@@ -4,7 +4,7 @@
 :root{--bg:#101820;--panel:#1b2931;--panel2:#263943;--line:#455b63;--gold:#e1bd70;--muted:#a3b2b4;--green:#77c58a;--red:#df7770;--blue:#79a9dc;--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eee9dc;font:14px system-ui,sans-serif;overscroll-behavior:none}body{touch-action:pan-x pan-y}.app{width:100%;height:100dvh;margin:0;padding:0;position:relative;overflow:hidden}.top,.side,.footer,.controls{display:none!important}.layout{display:block;width:100%;height:100%}.scene{position:absolute;inset:0;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#263b2d}.scenehead{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:10px;background:#101a20df;border:1px solid #6c7965;border-radius:10px;padding:8px 11px;box-shadow:0 3px 14px #0007;max-width:70vw}.scenehead b{color:var(--gold);font-size:13px}.scenehead .sub{font-size:11px}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation;background:#263b2d}
 .top-hud{position:absolute;z-index:4;top:calc(10px + env(safe-area-inset-top,0px));right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none}.hud-chip{background:#101a20e8;border:1px solid #566a69;border-radius:9px;padding:6px 9px;min-width:112px;box-shadow:0 3px 14px #0006}.hud-chip strong{color:#f0d18a}.hud-line{height:6px;background:#3c4748;border-radius:8px;overflow:hidden;margin-top:4px}.hud-line i{display:block;height:100%;background:#79c88a}.hud-xp i{background:#79a9dc}
-.minimap-wrap{position:absolute;z-index:4;right:10px;top:calc(118px + env(safe-area-inset-top,0px));width:144px;padding:5px;background:#101a20e8;border:1px solid #71806d;border-radius:9px;box-shadow:0 3px 14px #0007;pointer-events:none}.minimap-title{font-size:9px;font-weight:900;letter-spacing:.7px;color:#e8d39e;margin:0 0 3px}.minimap-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px;background:#344b39}.map-legend{display:flex;justify-content:space-between;font-size:9px;color:#cbd4c8;margin-top:3px}.map-legend span:first-child{color:#8ed0ff}.map-legend span:last-child{color:#ff8279}
+.minimap-wrap{display:none!important;position:absolute;z-index:4;right:10px;top:calc(118px + env(safe-area-inset-top,0px));width:144px;padding:5px;background:#101a20e8;border:1px solid #71806d;border-radius:9px;box-shadow:0 3px 14px #0007;pointer-events:none}.minimap-title{font-size:9px;font-weight:900;letter-spacing:.7px;color:#e8d39e;margin:0 0 3px}.minimap-wrap canvas{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:4px;background:#344b39}.map-legend{display:flex;justify-content:space-between;font-size:9px;color:#cbd4c8;margin-top:3px}.map-legend span:first-child{color:#8ed0ff}.map-legend span:last-child{color:#ff8279}
 .bottom-nav{position:absolute;z-index:6;left:0;right:0;bottom:0;padding:8px 9px calc(8px + var(--safe-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:linear-gradient(180deg,#0b1214e8,#0b1214f7);border-top:1px solid #53615b;backdrop-filter:blur(8px)}.nav-btn{min-width:0;min-height:58px;padding:6px 3px;border:1px solid #53645d;border-radius:11px;background:linear-gradient(180deg,#34483e,#1c2b28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#f0e9d8;font-weight:700;font-size:11px;box-shadow:inset 0 1px #ffffff18}.nav-btn .ico{font-size:21px;line-height:1}.nav-btn:active{background:#526b50;transform:translateY(1px)}.nav-btn .count{color:#f2d18a;font-size:10px;font-weight:800}
 .move-pad{position:absolute;z-index:5;left:12px;bottom:calc(88px + var(--safe-bottom));display:grid;grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,36px);gap:3px;opacity:.92}.move-pad button{padding:0;border-radius:9px;background:#101a20d9;border:1px solid #9aab8b;color:#fff;font-size:18px}.move-pad .blank{visibility:hidden}.interact-hint{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(166px + var(--safe-bottom));background:#101a20e8;border:1px solid var(--gold);color:#f6e5bb;border-radius:20px;padding:7px 13px;font-weight:700;white-space:nowrap;display:none}.interact-hint.show{display:block}
 button,select,input{font:inherit;color:inherit;background:#344953;border:1px solid #60747b;border-radius:8px;padding:9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button:active{transform:translateY(1px)}.panel{background:linear-gradient(145deg,#202f38,#17232b);border:1px solid var(--line);border-radius:12px;padding:11px}.h{font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:7px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#101a20;padding:7px;border-radius:7px}.stat small{display:block;color:var(--muted)}.bar{height:7px;background:#3d494d;border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--green)}.slots{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slot{background:#101b22;border:1px solid #3e535c;border-radius:7px;padding:6px;font-size:12px;min-height:42px;cursor:pointer}.slot b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:6px}.log{max-height:180px;overflow:auto;background:#101a20;padding:8px;border-radius:7px;font-size:12px;line-height:1.55}.modal{position:fixed;inset:0;background:#05090de8;z-index:20;display:grid;place-items:center;padding:12px}.hidden{display:none!important}.dialog{width:min(650px,100%);max-height:calc(100dvh - 24px - var(--safe-bottom));overflow:auto;background:#1b2931;border:1px solid #71868a;border-radius:13px;padding:15px;box-shadow:0 16px 55px #000a}.dialog h2{color:var(--gold);margin:0 0 8px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row label{width:105px;color:var(--muted)}.row input,.row select{flex:1;min-width:0}.wide{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{background:#111c23;border:1px solid #40565f;border-radius:8px;padding:8px;margin:5px 0}.common{color:#d2d7d2}.uncommon{color:#78cb8b}.rare{color:#77b7f1}.epic{color:#c28cf0}.legendary{color:#f0c56c}.battlegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:10px 0}.cell{aspect-ratio:1/1;padding:0;border-radius:4px;background:#526d4d;border:1px solid #78906c;display:grid;place-items:center;font-size:clamp(12px,3vw,22px);position:relative}.cell.block{background:#555b4d}.cell.hero{background:#355d85;border-color:#a7d2f3}.cell.foe{background:#87463f;border-color:#e7a19a}.cell.selected{outline:3px solid var(--gold)}.battlehud{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sub,small{color:var(--muted)}
@@ -22,44 +22,90 @@ button,select,input{font:inherit;color:inherit;background:#344953;border:1px sol
 <section class="panel"><div class="h">ЭКИПИРОВКА</div><div class="slots" id="gear"></div></section>
 <section class="panel"><div class="h">ДЕЙСТВИЯ</div><div class="actions"><button id="explore">Исследовать</button><button id="rest">Отдых</button><button id="bag">Рюкзак</button><button id="regions">Регионы</button><button id="town">Поселение</button><button id="quest">Задания</button></div></section>
 <section class="panel full"><div class="h">ЖУРНАЛ</div><div class="log" id="log">Ты прибыл в Эльдорию. На востоке виднеется дорога к деревне Тихолесье.</div></section></aside></div><div class="footer">ELDORIA 0.4 · живой мир, подземелья и тактические бои</div>
-<nav class="bottom-nav" aria-label="Основное меню">
+<div id="worldMapPanel" class="world-map-panel hidden"><div class="world-map-head"><div><b>КАРТА ЭЛЬДОРИИ</b><div class="sub" id="worldMapRegion">Зелёные окраины</div></div><span class="world-map-help">Нажми на клетку, чтобы проложить путь</span></div><canvas id="worldMapCanvas" width="800" height="800"></canvas><div class="world-map-legend"><span>🔵 Герой</span><span>🔴 Враги</span><span>🟡 NPC</span><span>🟢 Исследуемая местность</span></div></div><nav class="bottom-nav" aria-label="Основное меню">
 <button class="nav-btn" id="navMenu"><span class="ico">☰</span><span>Меню</span></button>
 <button class="nav-btn" id="navBag"><span class="ico">🎒</span><span>Рюкзак</span><span class="count" id="bagCount">0 предметов</span></button>
 <button class="nav-btn" id="navQuests"><span class="ico">📜</span><span>Задания</span><span class="count" id="questCount">0 активных</span></button>
 <button class="nav-btn" id="navNpc"><span class="ico">👥</span><span>NPC рядом</span><span class="count" id="npcCount">0 рядом</span></button>
-<button class="nav-btn" id="navDungeon" onclick="v04DungeonOpen()"><span class="ico">⛏️</span><span>Подземелье</span></button>
+<button class="nav-btn" id="navMap"><span class="ico">🗺️</span><span>Карта</span></button>\n<button class="nav-btn" id="navDungeon" onclick="v04DungeonOpen()"><span class="ico">⛏️</span><span>Подземелье</span></button>
 </nav></div>
 <div class="modal" id="create"><div class="dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><button class="wide" id="begin">Начать приключение</button></div></div>
 <div class="modal hidden" id="modal"><div class="dialog"><div id="content"></div><button class="wide" id="close" style="margin-top:9px">Закрыть</button></div></div>
 <script>
 const $=id=>document.getElementById(id),canvas=$('world'),ctx=canvas.getContext('2d'),mini=$('minimap'),mctx=mini.getContext('2d');const parts=['Голова','Грудь','Левая рука','Правая рука','Левая нога','Правая нога'];const slots=['Шлем','Маска','Грудь','Руки','Ноги','Амулет','Кольцо 1','Кольцо 2','Оружие 1','Оружие 2','Рюкзак'];
-const regions=[{name:'Зелёные окраины',desc:'Лесная тропа',ground:'#55794b',level:1,unlocked:true},{name:'Старый тракт',desc:'Разбитая дорога',ground:'#8b7954',level:2,unlocked:true},{name:'Туманные топи',desc:'Болотная низина',ground:'#536d60',level:3,unlocked:false},{name:'Северный перевал',desc:'Холодные скалы',ground:'#89999a',level:4,unlocked:false},{name:'Пепельные пустоши',desc:'Выжженная земля',ground:'#8a5944',level:5,unlocked:false}];
+const WORLD_SIZE=20;const regions=[{name:'Зелёные окраины',desc:'Лесная тропа',ground:'#55794b',level:1,unlocked:true},{name:'Старый тракт',desc:'Разбитая дорога',ground:'#8b7954',level:2,unlocked:true},{name:'Туманные топи',desc:'Болотная низина',ground:'#536d60',level:3,unlocked:false},{name:'Северный перевал',desc:'Холодные скалы',ground:'#89999a',level:4,unlocked:false},{name:'Пепельные пустоши',desc:'Выжженная земля',ground:'#8a5944',level:5,unlocked:false}];
 const itemDB=[{name:'Ржавый меч',slot:'Оружие 1',rarity:'common',atk:5,def:0,price:0},{name:'Охотничий лук',slot:'Оружие 1',rarity:'uncommon',atk:8,price:32},{name:'Стальной меч',slot:'Оружие 1',rarity:'rare',atk:13,price:85},{name:'Дубовый посох',slot:'Оружие 1',rarity:'uncommon',atk:7,price:38},{name:'Круглый щит',slot:'Оружие 2',rarity:'common',atk:0,def:4,price:24},{name:'Кинжал',slot:'Оружие 2',rarity:'uncommon',atk:4,price:29},{name:'Кожаная броня',slot:'Грудь',rarity:'common',def:2,price:0},{name:'Кольчуга',slot:'Грудь',rarity:'uncommon',def:5,price:70},{name:'Железный шлем',slot:'Шлем',rarity:'uncommon',def:2,price:35},{name:'Кожаные наручи',slot:'Руки',rarity:'common',def:1,price:0},{name:'Железные перчатки',slot:'Руки',rarity:'uncommon',def:2,price:28},{name:'Дорожные сапоги',slot:'Ноги',rarity:'common',def:1,price:0},{name:'Железные поножи',slot:'Ноги',rarity:'uncommon',def:3,price:42},{name:'Амулет стойкости',slot:'Амулет',rarity:'rare',def:2,hp:12,price:95},{name:'Медное кольцо',slot:'Кольцо 1',rarity:'common',atk:1,price:20},{name:'Серебряное кольцо',slot:'Кольцо 2',rarity:'rare',atk:3,price:65},{name:'Походный мешок',slot:'Рюкзак',rarity:'common',price:0},{name:'Охотничий ранец',slot:'Рюкзак',rarity:'uncommon',price:45}];
 let hero,region=0,enemy=null,battle=null,questState={accepted:false,done:false};
-const roamingEnemies=[{name:'Лесной волк',x:2,y:3},{name:'Гоблин-разведчик',x:10,y:7},{name:'Дорожный разбойник',x:5,y:9}];
-const npcs=[{name:'Мирон',role:'Торговец',x:8,y:2,about:'У Мирона можно купить лечебные зелья и припасы.'},{name:'Бран',role:'Кузнец',x:9,y:3,about:'Бран продаёт оружие и броню.'},{name:'Эллира',role:'Травница',x:7,y:3,about:'Эллира знает лечебные травы и старые лесные тропы.'},{name:'Томас',role:'Трактирщик',x:8,y:4,about:'В таверне можно отдохнуть и узнать слухи.'}];
-function freshHero(){return{name:'Эйран',race:'Человек',cls:'Воин',x:4,y:4,level:1,xp:0,hp:100,maxHp:100,parts:Object.fromEntries(parts.map(p=>[p,100])),gear:{'Шлем':'—','Маска':'—','Грудь':'Кожаная броня','Руки':'Кожаные наручи','Ноги':'Дорожные сапоги','Амулет':'—','Кольцо 1':'—','Кольцо 2':'—','Оружие 1':'Ржавый меч','Оружие 2':'—','Рюкзак':'Походный мешок'},potions:3,coins:25,day:1,inventory:['Лечебное зелье','Лечебное зелье','Лечебное зелье']}}
+const roamingEnemies=[{name:'Лесной волк',x:15,y:14},{name:'Гоблин-разведчик',x:17,y:8},{name:'Дорожный разбойник',x:8,y:17}];
+const npcs=[{name:'Мирон',role:'Торговец',x:13,y:5,about:'У Мирона можно купить лечебные зелья и припасы.'},{name:'Бран',role:'Кузнец',x:14,y:6,about:'Бран продаёт оружие и броню.'},{name:'Эллира',role:'Травница',x:12,y:6,about:'Эллира знает лечебные травы и старые лесные тропы.'},{name:'Томас',role:'Трактирщик',x:13,y:7,about:'В таверне можно отдохнуть и узнать слухи.'}];
+function freshHero(){return{name:'Эйран',race:'Человек',cls:'Воин',x:9,y:9,level:1,xp:0,hp:100,maxHp:100,parts:Object.fromEntries(parts.map(p=>[p,100])),gear:{'Шлем':'—','Маска':'—','Грудь':'Кожаная броня','Руки':'Кожаные наручи','Ноги':'Дорожные сапоги','Амулет':'—','Кольцо 1':'—','Кольцо 2':'—','Оружие 1':'Ржавый меч','Оружие 2':'—','Рюкзак':'Походный мешок'},potions:3,coins:25,day:1,inventory:['Лечебное зелье','Лечебное зелье','Лечебное зелье']}}
 hero=freshHero();function log(t){$('log').innerHTML+=' <br>› '+t;$('log').scrollTop=$('log').scrollHeight}function item(name){return itemDB.find(i=>i.name===name)||{atk:0,def:0,hp:0,price:0,rarity:'common'}}function stats(){let atk=5,def=0,hp=0;Object.values(hero.gear).forEach(n=>{let i=item(n);atk+=i.atk||0;def+=i.def||0;hp+=i.hp||0});return{atk,def,max:hero.maxHp+hp}}
-function iso(x,y){return{x:canvas.width/2+(x-y)*29,y:105+(x+y)*15}}function diamond(p,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+29,p.y+15);ctx.lineTo(p.x,p.y+30);ctx.lineTo(p.x-29,p.y+15);ctx.closePath();ctx.fill();ctx.strokeStyle='#253b30';ctx.stroke()}
+function iso(x,y){return{x:320+(x-y)*29,y:105+(x+y)*15}}function diamond(p,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+29,p.y+15);ctx.lineTo(p.x,p.y+30);ctx.lineTo(p.x-29,p.y+15);ctx.closePath();ctx.fill();ctx.strokeStyle='#253b30';ctx.stroke()}
 function drawPolyPerson(q,kind,color,phase){
- const bob=Math.sin(phase)*1.8,step=Math.sin(phase)*4;
+ const bob=Math.sin(phase)*1.6,step=Math.sin(phase)*3.2;
+ const poly=(pts,fill,stroke='#171b1b')=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=.8;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke()};
  ctx.save();ctx.translate(q.x,q.y+bob);
- ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,7,10,4,0,0,Math.PI*2);ctx.fill();
- const leg=kind==='monster'?'#51413a':kind==='npc'?'#4b4037':'#4a4b57';
- ctx.fillStyle=leg;ctx.beginPath();ctx.moveTo(-5,-10);ctx.lineTo(-2,-10);ctx.lineTo(-3+step,-1);ctx.lineTo(-7+step,0);ctx.closePath();ctx.fill();
- ctx.fillStyle='#292e37';ctx.beginPath();ctx.moveTo(2,-10);ctx.lineTo(5,-10);ctx.lineTo(7-step,-1);ctx.lineTo(3-step,0);ctx.closePath();ctx.fill();
- ctx.fillStyle='#8c765f';ctx.beginPath();ctx.moveTo(-7,-12);ctx.lineTo(-6,-19);ctx.lineTo(5,-19);ctx.lineTo(7,-12);ctx.lineTo(4,-9);ctx.lineTo(-5,-9);ctx.closePath();ctx.fill();
- ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-7,-20);ctx.lineTo(-5,-30);ctx.lineTo(0,-33);ctx.lineTo(6,-30);ctx.lineTo(8,-20);ctx.lineTo(4,-13);ctx.lineTo(-5,-13);ctx.closePath();ctx.fill();
- ctx.fillStyle='#ffffff25';ctx.beginPath();ctx.moveTo(-5,-29);ctx.lineTo(0,-33);ctx.lineTo(2,-16);ctx.lineTo(-4,-17);ctx.closePath();ctx.fill();
- ctx.fillStyle='#6b5545';ctx.beginPath();ctx.moveTo(-8,-28);ctx.lineTo(-12,-19+step*.25);ctx.lineTo(-8,-16);ctx.lineTo(-5,-23);ctx.closePath();ctx.fill();
- ctx.fillStyle='#a98769';ctx.beginPath();ctx.moveTo(7,-28);ctx.lineTo(11,-20-step*.25);ctx.lineTo(8,-16);ctx.lineTo(5,-23);ctx.closePath();ctx.fill();
- ctx.fillStyle=kind==='monster'?'#a95b49':'#d7ad87';ctx.beginPath();ctx.moveTo(-5,-43);ctx.lineTo(-3,-49);ctx.lineTo(3,-49);ctx.lineTo(6,-43);ctx.lineTo(5,-34);ctx.lineTo(-4,-34);ctx.closePath();ctx.fill();
- ctx.fillStyle=kind==='monster'?'#6d342f':'#392d29';ctx.beginPath();ctx.moveTo(-6,-44);ctx.lineTo(-4,-51);ctx.lineTo(3,-52);ctx.lineTo(7,-45);ctx.lineTo(3,-46);ctx.lineTo(-2,-48);ctx.closePath();ctx.fill();
- if(kind==='monster'){ctx.fillStyle='#e65d50';ctx.beginPath();ctx.moveTo(-4,-41);ctx.lineTo(-2,-40);ctx.lineTo(-3,-38);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(3,-41);ctx.lineTo(5,-40);ctx.lineTo(4,-38);ctx.closePath();ctx.fill();ctx.fillStyle='#e6d5bd';ctx.beginPath();ctx.moveTo(-4,-51);ctx.lineTo(-8,-57);ctx.lineTo(-1,-53);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(4,-51);ctx.lineTo(8,-57);ctx.lineTo(2,-53);ctx.closePath();ctx.fill();}
- else{ctx.fillStyle='#f1d6a5';ctx.fillRect(-3,-41,2,2);ctx.fillRect(2,-41,2,2);ctx.fillStyle='#604b3d';ctx.fillRect(-2,-36,4,1);}
- ctx.fillStyle='#c2a16a';ctx.beginPath();ctx.moveTo(-6,-29);ctx.lineTo(0,-32);ctx.lineTo(6,-29);ctx.lineTo(5,-18);ctx.lineTo(0,-15);ctx.lineTo(-5,-18);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#e3c88c';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-4,-28);ctx.lineTo(0,-23);ctx.lineTo(4,-28);ctx.stroke();
- if(kind==='hero'){ctx.strokeStyle='#c9d2dc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(9,-20);ctx.lineTo(14,-38);ctx.stroke();ctx.fillStyle='#d9e2e8';ctx.beginPath();ctx.moveTo(14,-38);ctx.lineTo(17,-44);ctx.lineTo(16,-36);ctx.closePath();ctx.fill();}
+ ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,7,13,5,0,0,Math.PI*2);ctx.fill();
+ const monster=kind==='monster',npc=kind==='npc';
+ const skin=monster?'#a95b49':npc?'#c99d78':'#d7ad87';
+ const cloth=monster?'#713d36':npc?'#496d75':color;
+ const metal=kind==='hero'?'#9aaab0':npc?'#8c8d79':'#827d73';
+ // Boots, articulated legs and layered greaves
+ poly([[-7,-13],[-3,-14],[-4+step,-4],[-9+step,-2],[-10,-5]],'#4b4038');
+ poly([[2,-14],[7,-13],[9-step,-4],[5-step,-2],[3,-5]],'#292f38');
+ poly([[-10+step,-5],[-4+step,-6],[-3+step,-2],[-9+step,0],[-12+step,-2]],'#6c6255');
+ poly([[4-step,-6],[9-step,-5],[12-step,-2],[7-step,0],[3-step,-2]],'#6c6255');
+ poly([[-8,-14],[-6,-21],[-2,-21],[-3,-13]],'#75634e');
+ poly([[2,-21],[6,-21],[8,-14],[3,-13]],'#75634e');
+ // Torso silhouette, tunic, shoulder plates and belt
+ poly([[-7,-22],[-10,-29],[-7,-37],[-4,-40],[4,-40],[8,-36],[10,-28],[6,-21],[0,-18]],'#3a3532');
+ poly([[-8,-35],[-4,-40],[0,-38],[5,-40],[9,-34],[7,-22],[0,-19],[-7,-23]],cloth);
+ poly([[-7,-34],[-3,-38],[0,-36],[-1,-23],[-6,-24]],'#ffffff22','#ffffff22');
+ poly([[1,-36],[5,-38],[8,-33],[6,-25],[2,-23]],'#00000025','#00000025');
+ poly([[-9,-35],[-13,-31],[-11,-23],[-7,-22],[-5,-28]],metal);
+ poly([[8,-35],[13,-31],[11,-23],[7,-22],[5,-28]],metal);
+ poly([[-8,-25],[-3,-27],[1,-24],[6,-27],[8,-20],[3,-17],[-4,-17],[-8,-20]],'#9a794f');
+ poly([[-2,-25],[2,-25],[3,-21],[-2,-20]],'#d5b875');
+ // Arms, bracers, hands and fingers
+ poly([[-12,-32],[-16,-28],[-14,-21],[-10,-22],[-8,-28]],skin);
+ poly([[12,-32],[16,-28],[14,-21],[10,-22],[8,-28]],skin);
+ poly([[-15,-27],[-18,-23],[-15,-19],[-11,-21],[-12,-25]],metal);
+ poly([[15,-27],[18,-23],[15,-19],[11,-21],[12,-25]],metal);
+ poly([[-15,-20],[-12,-21],[-10,-17],[-13,-15],[-17,-17]],skin);
+ poly([[15,-20],[12,-21],[10,-17],[13,-15],[17,-17]],skin);
+ // Neck and faceted head
+ poly([[-3,-41],[-3,-45],[3,-45],[3,-40]],'#b98d6a');
+ poly([[-6,-49],[-4,-55],[1,-57],[6,-53],[7,-46],[3,-41],[-4,-42],[-7,-46]],skin);
+ poly([[-7,-51],[-5,-57],[1,-59],[7,-55],[8,-50],[3,-52],[-2,-53]],monster?'#65332f':npc?'#584435':'#493a32');
+ poly([[-6,-49],[-3,-53],[0,-52],[-1,-44],[-5,-45]],'#ffffff18','#ffffff18');
+ poly([[1,-53],[5,-53],[6,-47],[2,-44]],'#00000012','#00000012');
+ if(monster){
+  poly([[-5,-56],[-10,-63],[-2,-59]],'#e5d4bd');poly([[4,-56],[10,-63],[2,-59]],'#e5d4bd');
+  poly([[-4,-49],[-1,-48],[-3,-46]],'#f05d50','#f05d50');poly([[2,-48],[5,-49],[4,-46]],'#f05d50','#f05d50');
+  poly([[-3,-43],[0,-41],[4,-43],[1,-40]],'#e7d5c4');
+ }else{
+  poly([[-4,-49],[-2,-50],[-1,-48],[-3,-47]],'#f3e5b7','#f3e5b7');
+  poly([[2,-50],[4,-49],[3,-47],[1,-48]],'#f3e5b7','#f3e5b7');
+  poly([[-2,-43],[1,-42],[3,-43]],'#754c42','#754c42');
+ }
+ // Chest details: collar, straps, studs and insignia
+ poly([[-5,-38],[0,-34],[5,-38],[3,-33],[0,-31],[-3,-33]],'#c8ad78');
+ poly([[-5,-36],[-2,-31],[0,-29],[-2,-28],[-6,-34]],'#d2b98b');
+ poly([[5,-36],[2,-31],[0,-29],[2,-28],[6,-34]],'#70563c');
+ poly([[-7,-30],[-5,-29],[-4,-27],[-6,-26]],'#d9c18c');
+ poly([[7,-30],[5,-29],[4,-27],[6,-26]],'#d9c18c');
+ // Equipment silhouette differs by character type
+ if(kind==='hero'){
+  poly([[10,-28],[14,-38],[16,-43],[18,-40],[14,-25]],'#9daeb7');
+  poly([[16,-43],[20,-50],[19,-40]],'#e1e7e8');
+  poly([[-9,-38],[-12,-42],[-8,-44],[-5,-39]],'#8b744f');
+  poly([[-2,-23],[2,-23],[1,-20],[-2,-20]],'#e0c47e');
+ }else if(npc){
+  poly([[-7,-55],[-3,-61],[4,-61],[8,-55],[5,-53],[-5,-53]],'#76604b');
+  poly([[-9,-53],[-4,-56],[5,-56],[9,-53],[7,-51],[-8,-51]],'#9b805b');
+ }else{
+  poly([[-9,-39],[-13,-42],[-10,-46],[-6,-40]],'#78534a');
+ }
  ctx.restore();
 }
 let animClock=0;
@@ -73,12 +119,12 @@ ctx.scale(scale,scale);
 const hp=iso(hero.x,hero.y);
 ctx.translate(320-hp.x,215-hp.y);
 let ground=regions[region].ground;
-for(let y=0;y<12;y++)for(let x=0;x<12;x++){
+for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
  let p=iso(x,y);diamond(p,((x*7+y*3)%6===0)?'#ffffff0b':ground);
  if((x*13+y*9)%19===0){ctx.fillStyle='#34583b';ctx.fillRect(p.x-5,p.y-17,10,17);ctx.fillStyle='#76a65a';ctx.fillRect(p.x-11,p.y-27,22,14)}
  if((x*5+y*11)%27===0){ctx.fillStyle='#858477';ctx.fillRect(p.x-7,p.y-5,14,7)}
 }
-ctx.strokeStyle='#c1a477';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(iso(1,6).x,iso(1,6).y+3);ctx.lineTo(iso(10,6).x,iso(10,6).y+3);ctx.stroke();
+ctx.strokeStyle='#c1a477';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(iso(1,10).x,iso(1,6).y+3);ctx.lineTo(iso(18,10).x,iso(10,6).y+3);ctx.stroke();
 // Village props and detailed low-poly characters
 if(region===0){
  let v=iso(8,2);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(v.x,v.y+4,20,7,0,0,Math.PI*2);ctx.fill();
@@ -87,26 +133,26 @@ if(region===0){
  ctx.fillStyle='#ead3a1';ctx.fillRect(v.x-3,v.y-17,6,10);
  for(let i=0;i<npcs.length;i++){const n=npcs[i],q=iso(n.x,n.y);drawPolyPerson(q,'npc',n.role==='Кузнец'?'#8b7765':n.role==='Травница'?'#4d9266':n.role==='Трактирщик'?'#ad8051':'#5b87a4',animClock+i*.8);}
 }
-for(const foe of roamingEnemies){const q=iso(foe.x,foe.y);drawPolyPerson(q,'monster','#8d4942',animClock+foe.x);}
+if(region!==0)for(const foe of roamingEnemies){const q=iso(foe.x,foe.y);drawPolyPerson(q,'monster','#8d4942',animClock+foe.x);}
 const p=iso(hero.x,hero.y);drawPolyPerson(p,'hero',hero.cls==='Маг'?'#655bb0':hero.cls==='Следопыт'?'#477e50':'#98744e',animClock);
 ctx.restore();
 // Minimap: full region overview, blue player marker, red hostile markers.
 mctx.clearRect(0,0,mini.width,mini.height);
 mctx.fillStyle='#263c30';mctx.fillRect(0,0,mini.width,mini.height);
-const cw=mini.width/12,ch=mini.height/12;
-for(let y=0;y<12;y++)for(let x=0;x<12;x++){
+const cw=mini.width/WORLD_SIZE,ch=mini.height/WORLD_SIZE;
+for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
  mctx.fillStyle=((x*7+y*3)%6===0)?'#54724b':'#405e40';
  mctx.fillRect(x*cw+1,y*ch+1,cw-2,ch-2);
 }
 if(region===0){for(const n of npcs){mctx.fillStyle='#d6b77a';mctx.fillRect(n.x*cw+cw/2-1,n.y*ch+ch/2-1,3,3)}}
-for(const foe of roamingEnemies){mctx.fillStyle='#ff625a';mctx.beginPath();mctx.arc((foe.x+.5)*cw,(foe.y+.5)*ch,3.2,0,Math.PI*2);mctx.fill();mctx.strokeStyle='#541d1b';mctx.stroke()}
+if(region!==0)for(const foe of roamingEnemies){mctx.fillStyle='#ff625a';mctx.beginPath();mctx.arc((foe.x+.5)*cw,(foe.y+.5)*ch,3.2,0,Math.PI*2);mctx.fill();mctx.strokeStyle='#541d1b';mctx.stroke()}
 mctx.fillStyle='#8fd0ff';mctx.beginPath();mctx.arc((hero.x+.5)*cw,(hero.y+.5)*ch,4,0,Math.PI*2);mctx.fill();mctx.strokeStyle='#e7f5ff';mctx.lineWidth=1;mctx.stroke();
 }
 function resizeWorld(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);draw()}
 window.addEventListener('resize',resizeWorld);
 function nearbyNPCs(){return npcs.filter(n=>region===0&&Math.abs(n.x-hero.x)+Math.abs(n.y-hero.y)<=4)}
 function update(){regions.forEach((r,i)=>{if(hero.level>=r.level)r.unlocked=true});let s=stats();$('heroName').textContent=hero.name;$('heroMeta').textContent=`${hero.race} · ${hero.cls} · Ур. ${hero.level}`;$('hp').textContent=`${hero.hp}/${s.max}`;$('hpbar').style.width=hero.hp/s.max*100+'%';$('xp').textContent=`${hero.xp}/${hero.level*100}`;$('xpbar').style.width=hero.xp/(hero.level*100)*100+'%';$('gold').textContent=hero.coins;$('def').textContent=s.def;$('status').textContent='Состояние: '+(hero.hp>70?'здоров':hero.hp>35?'ранен':'тяжело ранен');$('regionTitle').textContent=regions[region].name;$('locationLine').textContent=regions[region].desc+' · день '+hero.day;$('bodyParts').innerHTML=parts.map(p=>`<div class="stat"><small>${p}</small><b>${hero.parts[p]}%</b><div class="bar"><i style="width:${hero.parts[p]}%;background:${hero.parts[p]<40?'var(--red)':'var(--green)'}"></i></div></div>`).join('');$('gear').innerHTML=slots.map(s=>`<div class="slot" data-slot="${s}"><b>${s}</b>${hero.gear[s]}</div>`).join('');document.querySelectorAll('[data-slot]').forEach(e=>e.onclick=()=>gearMenu(e.dataset.slot));$('hudHero').textContent=hero.name+' · Ур. '+hero.level;$('hudHp').style.width=Math.max(0,hero.hp/s.max*100)+'%';$('hudXp').style.width=hero.xp/(hero.level*100)*100+'%';$('hudGold').textContent=hero.coins;$('bagCount').textContent=hero.inventory.length+' предметов';$('questCount').textContent=(questState.accepted&&!questState.done?'1 активное':'0 активных');let near=nearbyNPCs();$('npcCount').textContent=near.length+' рядом';$('interactHint').classList.toggle('show',near.length>0);draw()}
-function move(dx,dy){if(battle)return;hero.x=Math.max(0,Math.min(11,hero.x+dx));hero.y=Math.max(0,Math.min(11,hero.y+dy));if(Math.random()<.12)startBattle();else if(Math.random()<.17){hero.inventory.push('Лечебное зелье');log('Ты собрал лечебные травы и приготовил зелье.')}update()}document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(...b.dataset.move.split(',').map(Number)));document.addEventListener('keydown',e=>{let m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(m[e.key]&&!battle){e.preventDefault();move(...m[e.key])}});
+function move(dx,dy){if(battle)return;hero.x=Math.max(0,Math.min(WORLD_SIZE-1,hero.x+dx));hero.y=Math.max(0,Math.min(WORLD_SIZE-1,hero.y+dy));if(Math.random()<.12)startBattle();else if(Math.random()<.17){hero.inventory.push('Лечебное зелье');log('Ты собрал лечебные травы и приготовил зелье.')}update()}document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(...b.dataset.move.split(',').map(Number)));document.addEventListener('keydown',e=>{let m={ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0]};if(m[e.key]&&!battle){e.preventDefault();move(...m[e.key])}});
 function show(html){$('content').innerHTML=html;$('modal').classList.remove('hidden')}function close(){ $('modal').classList.add('hidden')}$('close').onclick=close;
 function gearMenu(slot){let opts=itemDB.filter(i=>i.slot===slot);show(`<h2>${slot}</h2><p class="sub">Выбери предмет из найденного или купленного снаряжения.</p><div class="item">Сейчас: ${hero.gear[slot]}</div>${opts.map(i=>`<div class="item"><b class="${i.rarity}">${i.name}</b> · ${i.rarity==='common'?'Обычный':i.rarity==='uncommon'?'Необычный':i.rarity==='rare'?'Редкий':'Эпический'}<br><small>Атака +${i.atk||0} · Защита +${i.def||0} · Здоровье +${i.hp||0}</small><button onclick="equip('${slot}','${i.name}')" style="float:right">Надеть</button></div>`).join('')}<button onclick="equip('${slot}','—')">Снять предмет</button>`)}window.equip=(s,n)=>{if(n!=='—'&&!hero.inventory.includes(n)&&hero.gear[s]!==n){log('Этого предмета нет в рюкзаке.');return}let old=hero.gear[s];if(old!=='—')hero.inventory.push(old);hero.gear[s]=n;if(n!=='—')hero.inventory=hero.inventory.filter((v,i,a)=>v!==n||a.indexOf(v)!==i);log('Экипировка изменена: '+s+' — '+n+'.');close();update()};
 function bag(){show(`<h2>Рюкзак</h2><p>Монеты: <b>${hero.coins}</b> · Зелья: <b>${hero.inventory.filter(x=>x==='Лечебное зелье').length}</b></p>${hero.inventory.length?hero.inventory.map((n,i)=>`<div class="item">${n} ${n==='Лечебное зелье'?'<button onclick="usePotion('+i+')" style="float:right">Использовать</button>':''}</div>`).join(''):'<p class="sub">Рюкзак пуст.</p>'}`)}window.usePotion=i=>{if(hero.inventory[i]!=='Лечебное зелье')return;hero.inventory.splice(i,1);hero.hp=Math.min(stats().max,hero.hp+35);log('Использовано лечебное зелье: +35 здоровья.');bag();update()};$('bag').onclick=bag;$('navBag').onclick=bag;
@@ -115,8 +161,8 @@ window.characterUI=()=>show(`<h2>${hero.name}</h2><p>${hero.race} · ${hero.cls}
 window.restNow=()=>{$('rest').click();close()};window.saveGame=()=>{$('save').click();close()};window.newGame=()=>{$('new').click()};$('navMenu').onclick=menuUI;
 function npcUI(){let near=nearbyNPCs();if(!near.length){show('<h2>NPC рядом</h2><p>Поблизости никого нет. Исследуй окрестности деревни Тихолесье.</p>');return}show(`<h2>Персонажи поблизости</h2><p class="sub">Выбери, с кем поговорить.</p>${near.map((n,i)=>`<div class="item"><b>${n.name}</b> · ${n.role}<p>${n.about}</p><button onclick="talkNPC(${i})">Поговорить</button></div>`).join('')}`)}window.talkNPC=i=>{let n=nearbyNPCs()[i];if(!n)return;if(n.role==='Торговец'||n.role==='Кузнец'){$('town').click();return}if(n.role==='Трактирщик'){$('quest').click();return}show(`<h2>${n.name} · ${n.role}</h2><p>${n.about}</p><p>«Будь осторожен в лесу, путник. Не все тропы ведут туда, куда кажется».</p>`)};$('navNpc').onclick=npcUI;
 function startBattle(){hero.x=Math.min(5,hero.x);hero.y=Math.min(4,hero.y);let pool=[['Лесной волк',42,10],['Гоблин-разведчик',48,11],['Дорожный разбойник',58,13],['Болотный слизень',65,9]];let e=pool[Math.floor(Math.random()*pool.length)];let target=roamingEnemies.reduce((best,f)=>Math.abs(f.x-hero.x)+Math.abs(f.y-hero.y)<Math.abs(best.x-hero.x)+Math.abs(best.y-hero.y)?f:best,roamingEnemies[0]);battle={enemy:{name:target.name||e[0],hp:e[1]+regions[region].level*5,max:e[1]+regions[region].level*5,atk:e[2]+regions[region].level*2,x:6,y:2},turn:'hero',moves:2,used:false,guard:false,selected:null,blocks:[[3,2],[4,4],[2,5],[6,5]]};log('На пути появился противник: '+battle.enemy.name+'. Начинается тактический бой!');battleUI()}
-function battleUI(){let b=battle,e=b.enemy;let cells='';for(let y=0;y<6;y++)for(let x=0;x<8;x++){let cls='cell',symbol='';if(b.blocks.some(p=>p[0]===x&&p[1]===y)){cls+=' block';symbol='▧'}if(hero.x===x&&hero.y===y){cls+=' hero';symbol='🛡️'}if(e.x===x&&e.y===y){cls+=' foe';symbol='👹'}if(b.selected&&b.selected[0]===x&&b.selected[1]===y)cls+=' selected';cells+=`<button class="${cls}" onclick="selectCell(${x},${y})">${symbol}</button>`}show(`<h2>Тактическое сражение</h2><div class="battlehud"><div class="item"><b>${hero.name}</b><br>HP ${hero.hp}/${stats().max}<br>Движение: ${b.moves}</div><div class="item"><b class="enemy">${e.name}</b><br>HP ${e.hp}/${e.max}<br>Атака ${e.atk}</div></div><p class="sub">Выбери клетку для перемещения (до 2 клеток за ход), затем атакуй. Камни блокируют путь.</p><div class="battlegrid">${cells}</div><div class="actions"><button onclick="battleAttack(false)">Атака</button><button onclick="battleAttack(true)">Сильный удар</button><button onclick="battleGuard()">Защита</button><button onclick="battlePotion()">Зелье</button><button onclick="endTurn()">Завершить ход</button><button onclick="retreat()">Отступить</button></div>`)}window.selectCell=(x,y)=>{let b=battle;if(!b||b.turn!=='hero')return;let dist=Math.abs(x-hero.x)+Math.abs(y-hero.y);if(b.blocks.some(p=>p[0]===x&&p[1]===y)|| (b.enemy.x===x&&b.enemy.y===y))return;if(dist>0&&dist<=b.moves){hero.x=x;hero.y=y;b.moves-=dist;log('Герой переместился по тактическому полю.')}else if(dist===0){b.selected=[x,y]}battleUI()};window.battleAttack=heavy=>{let b=battle;if(!b||b.turn!=='hero')return;let d=Math.abs(hero.x-b.enemy.x)+Math.abs(hero.y-b.enemy.y);if(d>1){log('Противник слишком далеко для ближней атаки. Подойди ближе.');return}let s=stats(),damage=s.atk+(heavy?8:0)+Math.floor(Math.random()*5);if(heavy&&b.used){log('Сильный удар уже использован в этом раунде.');return}if(heavy)b.used=true;b.enemy.hp=Math.max(0,b.enemy.hp-damage);log(`${heavy?'Сильный удар':'Атака'}: нанесено ${damage} урона.`);if(b.enemy.hp<=0){winBattle();return}enemyTurn()};window.battleGuard=()=>{battle.guard=true;log('Герой принимает защитную стойку.');enemyTurn()};window.battlePotion=()=>{let i=hero.inventory.indexOf('Лечебное зелье');if(i<0){log('Нет лечебных зелий.');return}hero.inventory.splice(i,1);hero.hp=Math.min(stats().max,hero.hp+35);log('Зелье восстановило 35 здоровья.');enemyTurn()};window.endTurn=()=>enemyTurn();function enemyTurn(){let b=battle;if(!b)return;let e=b.enemy;let d=Math.abs(hero.x-e.x)+Math.abs(hero.y-e.y);if(d<=1){let raw=e.atk-(stats().def);let damage=Math.max(2,raw);if(b.guard)damage=Math.ceil(damage/2);let part=parts[Math.floor(Math.random()*parts.length)];hero.hp=Math.max(0,hero.hp-damage);hero.parts[part]=Math.max(0,hero.parts[part]-Math.ceil(damage*.8));log(`${e.name} наносит ${damage} урона. Повреждена часть тела: ${part}.`)}else{let dx=Math.sign(hero.x-e.x),dy=Math.sign(hero.y-e.y);if(e.immobilized){log(e.name+' не может двигаться из-за ранения ног.');}else if(Math.abs(hero.x-e.x)>=Math.abs(hero.y-e.y))e.x=Math.max(0,Math.min(7,e.x+dx));else e.y=Math.max(0,Math.min(5,e.y+dy));log(`${e.name} приближается.`)}if(hero.hp<=0){hero.hp=1;hero.day++;hero.x=4;hero.y=4;battle=null;log('Герой потерял сознание. Его нашли путники и отнесли к дороге.');close();update();return}b.moves=2;b.used=false;b.guard=false;b.turn='hero';battleUI();update()};function winBattle(){let e=battle.enemy;let defeated=roamingEnemies.find(f=>f.name===e.name);if(defeated){defeated.x=(defeated.x+5)%12;defeated.y=(defeated.y+4)%12;}log(`Победа над ${e.name}! Получено 40 опыта и 12 монет.`);hero.xp+=40;hero.coins+=12;if(questState.accepted&&!questState.done){questState.done=true;hero.coins+=25;hero.xp+=25;log('Задание выполнено! Дополнительная награда: 25 монет и 25 опыта.');}if(Math.random()<.35){let drop=['Кожаные наручи','Железный шлем','Медное кольцо','Кинжал'][Math.floor(Math.random()*4)];hero.inventory.push(drop);log('Добыча: '+drop+'.')}battle=null;checkLevel();close();update()}function checkLevel(){while(hero.xp>=hero.level*100){hero.xp-=hero.level*100;hero.level++;hero.maxHp+=8;hero.hp+=8;log('Новый уровень! Теперь уровень '+hero.level+'. Максимальное здоровье +8.')}}window.retreat=()=>{battle=null;hero.hp=Math.max(1,hero.hp-5);log('Ты отступил, потеряв 5 здоровья.');close();update()};
-$('explore').onclick=()=>{if(battle)return;let r=Math.random();if(r<.58)startBattle();else if(r<.78){hero.coins+=8;log('В заброшенном тайнике найдено 8 монет.')}else{hero.inventory.push('Лечебное зелье');log('Найдено лечебное зелье.')}update()};$('rest').onclick=()=>{if(battle)return;hero.day++;hero.hp=Math.min(stats().max,hero.hp+25);parts.forEach(p=>hero.parts[p]=Math.min(100,hero.parts[p]+12));log('Отдых у костра восстановил здоровье и немного залечил повреждения. День '+hero.day+'.');update()};
+function battleUI(){let b=battle,e=b.enemy;let cells='';for(let y=0;y<6;y++)for(let x=0;x<8;x++){let cls='cell',symbol='';if(b.blocks.some(p=>p[0]===x&&p[1]===y)){cls+=' block';symbol='▧'}if(hero.x===x&&hero.y===y){cls+=' hero';symbol='🛡️'}if(e.x===x&&e.y===y){cls+=' foe';symbol='👹'}if(b.selected&&b.selected[0]===x&&b.selected[1]===y)cls+=' selected';cells+=`<button class="${cls}" onclick="selectCell(${x},${y})">${symbol}</button>`}show(`<h2>Тактическое сражение</h2><div class="battlehud"><div class="item"><b>${hero.name}</b><br>HP ${hero.hp}/${stats().max}<br>Движение: ${b.moves}</div><div class="item"><b class="enemy">${e.name}</b><br>HP ${e.hp}/${e.max}<br>Атака ${e.atk}</div></div><p class="sub">Выбери клетку для перемещения (до 2 клеток за ход), затем атакуй. Камни блокируют путь.</p><div class="battlegrid">${cells}</div><div class="actions"><button onclick="battleAttack(false)">Атака</button><button onclick="battleAttack(true)">Сильный удар</button><button onclick="battleGuard()">Защита</button><button onclick="battlePotion()">Зелье</button><button onclick="endTurn()">Завершить ход</button><button onclick="retreat()">Отступить</button></div>`)}window.selectCell=(x,y)=>{let b=battle;if(!b||b.turn!=='hero')return;let dist=Math.abs(x-hero.x)+Math.abs(y-hero.y);if(b.blocks.some(p=>p[0]===x&&p[1]===y)|| (b.enemy.x===x&&b.enemy.y===y))return;if(dist>0&&dist<=b.moves){hero.x=x;hero.y=y;b.moves-=dist;log('Герой переместился по тактическому полю.')}else if(dist===0){b.selected=[x,y]}battleUI()};window.battleAttack=heavy=>{let b=battle;if(!b||b.turn!=='hero')return;let d=Math.abs(hero.x-b.enemy.x)+Math.abs(hero.y-b.enemy.y);if(d>1){log('Противник слишком далеко для ближней атаки. Подойди ближе.');return}let s=stats(),damage=s.atk+(heavy?8:0)+Math.floor(Math.random()*5);if(heavy&&b.used){log('Сильный удар уже использован в этом раунде.');return}if(heavy)b.used=true;b.enemy.hp=Math.max(0,b.enemy.hp-damage);log(`${heavy?'Сильный удар':'Атака'}: нанесено ${damage} урона.`);if(b.enemy.hp<=0){winBattle();return}enemyTurn()};window.battleGuard=()=>{battle.guard=true;log('Герой принимает защитную стойку.');enemyTurn()};window.battlePotion=()=>{let i=hero.inventory.indexOf('Лечебное зелье');if(i<0){log('Нет лечебных зелий.');return}hero.inventory.splice(i,1);hero.hp=Math.min(stats().max,hero.hp+35);log('Зелье восстановило 35 здоровья.');enemyTurn()};window.endTurn=()=>enemyTurn();function enemyTurn(){let b=battle;if(!b)return;let e=b.enemy;let d=Math.abs(hero.x-e.x)+Math.abs(hero.y-e.y);if(d<=1){let raw=e.atk-(stats().def);let damage=Math.max(2,raw);if(b.guard)damage=Math.ceil(damage/2);let part=parts[Math.floor(Math.random()*parts.length)];hero.hp=Math.max(0,hero.hp-damage);hero.parts[part]=Math.max(0,hero.parts[part]-Math.ceil(damage*.8));log(`${e.name} наносит ${damage} урона. Повреждена часть тела: ${part}.`)}else{let dx=Math.sign(hero.x-e.x),dy=Math.sign(hero.y-e.y);if(e.immobilized){log(e.name+' не может двигаться из-за ранения ног.');}else if(Math.abs(hero.x-e.x)>=Math.abs(hero.y-e.y))e.x=Math.max(0,Math.min(7,e.x+dx));else e.y=Math.max(0,Math.min(5,e.y+dy));log(`${e.name} приближается.`)}if(hero.hp<=0){hero.hp=1;hero.day++;hero.x=9;hero.y=9;battle=null;log('Герой потерял сознание. Его нашли путники и отнесли к дороге.');close();update();return}b.moves=2;b.used=false;b.guard=false;b.turn='hero';battleUI();update()};function winBattle(){let e=battle.enemy;let defeated=roamingEnemies.find(f=>f.name===e.name);if(defeated){defeated.x=(defeated.x+5)%12;defeated.y=(defeated.y+4)%12;}log(`Победа над ${e.name}! Получено 40 опыта и 12 монет.`);hero.xp+=40;hero.coins+=12;if(questState.accepted&&!questState.done){questState.done=true;hero.coins+=25;hero.xp+=25;log('Задание выполнено! Дополнительная награда: 25 монет и 25 опыта.');}if(Math.random()<.35){let drop=['Кожаные наручи','Железный шлем','Медное кольцо','Кинжал'][Math.floor(Math.random()*4)];hero.inventory.push(drop);log('Добыча: '+drop+'.')}battle=null;checkLevel();close();update()}function checkLevel(){while(hero.xp>=hero.level*100){hero.xp-=hero.level*100;hero.level++;hero.maxHp+=8;hero.hp+=8;log('Новый уровень! Теперь уровень '+hero.level+'. Максимальное здоровье +8.')}}window.retreat=()=>{battle=null;hero.hp=Math.max(1,hero.hp-5);log('Ты отступил, потеряв 5 здоровья.');close();update()};
+$('explore').onclick=()=>{if(battle)return;if(region===0){let r=Math.random();if(r<.5){hero.coins+=5;log('Ты исследовал безопасные окрестности и нашёл 5 монет.')}else{hero.inventory.push('Лечебное зелье');log('В безопасной роще найдено лечебное зелье.')}update();return;}let r=Math.random();if(r<.58)startBattle();else if(r<.78){hero.coins+=8;log('В заброшенном тайнике найдено 8 монет.')}else{hero.inventory.push('Лечебное зелье');log('Найдено лечебное зелье.')}update()};$('rest').onclick=()=>{if(battle)return;hero.day++;hero.hp=Math.min(stats().max,hero.hp+25);parts.forEach(p=>hero.parts[p]=Math.min(100,hero.parts[p]+12));log('Отдых у костра восстановил здоровье и немного залечил повреждения. День '+hero.day+'.');update()};
 $('regions').onclick=()=>show(`<h2>Карта регионов</h2>${regions.map((r,i)=>`<div class="item"><b>${r.name}</b> · опасность ${r.level}<br><small>${r.desc}</small><button style="float:right" onclick="travel(${i})" ${!r.unlocked||i===region?'disabled':''}>${i===region?'Здесь':r.unlocked?'Перейти':'Закрыто'}</button></div>`).join('')}`);window.travel=i=>{if(!regions[i].unlocked)return;region=i;hero.x=4;hero.y=4;log('Ты прибыл в регион «'+regions[i].name+'».');close();update()};
 $('town').onclick=()=>show(`<h2>Деревня Тихолесье</h2><p class="sub">Небольшое поселение на границе леса. Здесь можно пополнить припасы и снаряжение.</p><div class="item"><b>Торговец Мирон</b><p>Лечебное зелье — 15 монет</p><button onclick="buyPotion()">Купить зелье</button></div><div class="item"><b>Кузнец Бран</b><p>Кольчуга — 70 · Железный шлем — 35 · Стальной меч — 85</p><div class="actions"><button onclick="buyItem('Кольчуга')">Кольчуга</button><button onclick="buyItem('Железный шлем')">Шлем</button><button onclick="buyItem('Стальной меч')">Стальной меч</button></div></div><div class="item"><b>Таверна</b><p>Ночлег — 10 монет. Восстанавливает здоровье и части тела.</p><button onclick="inn()">Отдохнуть за 10</button></div>`);window.buyPotion=()=>{if(hero.coins<15){log('Не хватает монет.');return}hero.coins-=15;hero.inventory.push('Лечебное зелье');log('Куплено лечебное зелье.');$('gold').textContent=hero.coins};window.buyItem=n=>{let i=item(n);if(hero.coins<i.price){log('Не хватает монет.');return}hero.coins-=i.price;hero.inventory.push(n);log('Куплено: '+n+'.');$('gold').textContent=hero.coins};window.inn=()=>{if(hero.coins<10){log('Не хватает монет на ночлег.');return}hero.coins-=10;hero.day++;hero.hp=stats().max;parts.forEach(p=>hero.parts[p]=100);log('Ночлег в таверне: здоровье полностью восстановлено.');close();update()};
 $('navQuests').onclick=()=>$('quest').click();$('quest').onclick=()=>show(`<h2>Задания</h2><div class="item"><b>Волки у старого тракта</b><p>Трактирщик просит разобраться с хищниками. Победи любого противника, чтобы выполнить поручение.</p>${questState.done?'<b class="uncommon">Выполнено</b>':questState.accepted?'<b>Выполняется</b>':'<button onclick="acceptQuest()">Взять задание</button>'}</div>`);window.acceptQuest=()=>{questState.accepted=true;log('Взято задание: «Волки у старого тракта».');show('<h2>Задание принято</h2><p>Победи противника в любом регионе.</p>')};
@@ -154,21 +200,21 @@ function v04Clock(){
 function v04WorldStep(){
  v04.ticks++;v04Clock();
  if(v04.ticks%3===0){
-  for(const n of npcs){if(region===0&&Math.random()<.42){const dx=Math.floor(Math.random()*3)-1,dy=Math.floor(Math.random()*3)-1;n.x=Math.max(6,Math.min(10,n.x+dx));n.y=Math.max(1,Math.min(5,n.y+dy));}}
+  for(const n of npcs){if(region===0&&Math.random()<.42){const dx=Math.floor(Math.random()*3)-1,dy=Math.floor(Math.random()*3)-1;n.x=Math.max(11,Math.min(16,n.x+dx));n.y=Math.max(3,Math.min(9,n.y+dy));}}
  }
  if(v04.ticks%2===0){
   for(const foe of roamingEnemies){
    const dist=Math.abs(foe.x-hero.x)+Math.abs(foe.y-hero.y);
-   if(dist<=4){const dx=Math.sign(hero.x-foe.x),dy=Math.sign(hero.y-foe.y);if(Math.random()<.65){if(Math.abs(hero.x-foe.x)>Math.abs(hero.y-foe.y))foe.x=Math.max(0,Math.min(11,foe.x+dx));else foe.y=Math.max(0,Math.min(11,foe.y+dy));}}
-   else if(Math.random()<.55){foe.x=Math.max(0,Math.min(11,foe.x+Math.floor(Math.random()*3)-1));foe.y=Math.max(0,Math.min(11,foe.y+Math.floor(Math.random()*3)-1));}
+   if(dist<=4){const dx=Math.sign(hero.x-foe.x),dy=Math.sign(hero.y-foe.y);if(Math.random()<.65){if(Math.abs(hero.x-foe.x)>Math.abs(hero.y-foe.y))foe.x=Math.max(0,Math.min(WORLD_SIZE-1,foe.x+dx));else foe.y=Math.max(0,Math.min(WORLD_SIZE-1,foe.y+dy));}}
+   else if(Math.random()<.55){foe.x=Math.max(0,Math.min(WORLD_SIZE-1,foe.x+Math.floor(Math.random()*3)-1));foe.y=Math.max(0,Math.min(WORLD_SIZE-1,foe.y+Math.floor(Math.random()*3)-1));}
   }
  }
- const closeFoe=roamingEnemies.find(f=>Math.abs(f.x-hero.x)+Math.abs(f.y-hero.y)<=1);
+ const closeFoe=region===0?null:roamingEnemies.find(f=>Math.abs(f.x-hero.x)+Math.abs(f.y-hero.y)<=1);
  if(closeFoe&&!battle){log(closeFoe.name+' настиг тебя!');startBattle();}
 }
 move=function(dx,dy){
  if(battle)return;
- const nx=Math.max(0,Math.min(11,hero.x+dx)),ny=Math.max(0,Math.min(11,hero.y+dy));
+ const nx=Math.max(0,Math.min(WORLD_SIZE-1,hero.x+dx)),ny=Math.max(0,Math.min(WORLD_SIZE-1,hero.y+dy));
  if(nx===hero.x&&ny===hero.y)return;
  hero.x=nx;hero.y=ny;v04WorldStep();
  if(!battle&&Math.random()<.07){hero.inventory.push('Лечебное зелье');log('В траве найдено лечебное растение.');}
@@ -222,8 +268,8 @@ window.v04EnterDungeon=()=>{
  log('Ты спустился в катакомбы, уровень '+v04.dungeonDepth+'.');
  close();update();
 };
-window.v04DescendDungeon=()=>{if(v04.dungeon){v04.dungeonDepth++;hero.hp=Math.max(1,hero.hp-2);log('Ты спускаешься на глубину '+v04.dungeonDepth+'. Воздух становится холоднее.');}else{v04.dungeonDepth=1;v04EnterDungeon();return;}close();update();if(Math.random()<.7)startBattle();};
-window.v04LeaveDungeon=()=>{v04.dungeon=false;region=0;hero.x=8;hero.y=5;log('Ты вернулся в Тихолесье.');close();update();};
+window.v04DescendDungeon=()=>{if(v04.dungeon){v04.dungeonDepth++;hero.hp=Math.max(1,hero.hp-2);log('Ты спускаешься на глубину '+v04.dungeonDepth+'. Воздух становится холоднее.');}else{v04.dungeonDepth=1;v04EnterDungeon();return;}close();update();if(region!==0&&Math.random()<.7)startBattle();};
+window.v04LeaveDungeon=()=>{v04.dungeon=false;region=0;hero.x=13;hero.y=10;log('Ты вернулся в Тихолесье.');close();update();};
 window.v04DungeonChest=()=>{
  if(!v04.dungeon){log('Сначала войди в подземелье.');return;}
  const roll=Math.random();
@@ -286,6 +332,15 @@ addWorldUI();v04Clock();update();
 .nav-btn{font-size:10px}
 #navDungeon{border-color:#b89a5c;background:linear-gradient(180deg,#655337,#30271e)}
 #world{touch-action:pan-x pan-y;cursor:crosshair}
+.world-map-panel{position:absolute;z-index:18;inset:10px 8px calc(82px + env(safe-area-inset-bottom,0px));background:#111c20f5;border:1px solid #9a8b65;border-radius:15px;padding:10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 40px #000b}
+.world-map-panel.hidden{display:none!important}
+.world-map-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.world-map-head b{color:#f0d18a;letter-spacing:1px;font-size:13px}
+.world-map-help{font-size:10px;color:#c5cabb;text-align:right}
+#worldMapCanvas{width:100%;height:100%;min-height:0;object-fit:contain;background:#263c30;border:1px solid #596b55;border-radius:9px;touch-action:manipulation}
+.world-map-legend{display:flex;justify-content:space-around;flex-wrap:wrap;gap:6px;font-size:10px;color:#d9ddcf}
+#navMap{border-color:#789c9a;background:linear-gradient(180deg,#355b60,#1d3338)}
+@media(max-width:390px){.world-map-panel{inset:6px 5px calc(77px + env(safe-area-inset-bottom,0px));padding:7px}.world-map-head b{font-size:11px}.world-map-help{font-size:9px}}
 @media(max-width:390px){.bottom-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding-left:3px;padding-right:3px}.nav-btn{font-size:9px}.nav-btn .ico{font-size:18px}}
 </style>
 <script>
@@ -299,8 +354,8 @@ function pointToTile(ev){
  const ox=(canvas.width-640*scale)/2,oy=(canvas.height-430*scale)/2;
  const hp=iso(hero.x,hero.y);
  const wx=(px-ox)/scale-(320-hp.x),wy=(py-oy)/scale-(215-hp.y);
- const u=(wx-canvas.width/2)/29,v=(wy-105)/15;
- return {x:Math.max(0,Math.min(11,Math.round((u+v)/2))),y:Math.max(0,Math.min(11,Math.round((v-u)/2)))};
+ const u=(wx-320)/29,v=(wy-105)/15;
+ return {x:Math.max(0,Math.min(WORLD_SIZE-1,Math.round((u+v)/2))),y:Math.max(0,Math.min(WORLD_SIZE-1,Math.round((v-u)/2)))};
 }
 function walkTo(tx,ty){
  if(battle||!Number.isFinite(tx)||!Number.isFinite(ty))return;
@@ -320,7 +375,33 @@ function walkTo(tx,ty){
  };
  frame=requestAnimationFrame(tick);
 }
-canvas.addEventListener('pointerdown',ev=>{
+const worldMapPanel=$('worldMapPanel'),worldMapCanvas=$('worldMapCanvas'),worldMapCtx=worldMapCanvas.getContext('2d');
+ function drawWorldMap(){
+  const c=worldMapCanvas.getContext('2d'),w=worldMapCanvas.width,h=worldMapCanvas.height,cell=w/WORLD_SIZE;
+  c.clearRect(0,0,w,h);c.fillStyle='#263c30';c.fillRect(0,0,w,h);
+  for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
+   const forest=(x*7+y*3)%6===0;c.fillStyle=region===0?(forest?'#66834e':'#496c43'):(forest?'#52694b':'#3e5d42');
+   c.fillRect(x*cell+1,y*cell+1,cell-2,cell-2);
+   if((x*13+y*9)%19===0){c.fillStyle='#7d9a62';c.beginPath();c.arc((x+.5)*cell,(y+.5)*cell,cell*.19,0,Math.PI*2);c.fill();}
+   if(x%5===0||y%5===0){c.strokeStyle='#d5c28a18';c.lineWidth=1;c.strokeRect(x*cell,y*cell,cell,cell);}
+  }
+  c.strokeStyle='#c1a477';c.lineWidth=cell*.22;c.beginPath();c.moveTo(.5*cell,10.5*cell);c.lineTo(19.5*cell,10.5*cell);c.stroke();
+  if(region===0){c.fillStyle='#9b7955';c.fillRect(12.1*cell,4.2*cell,2.4*cell,2.1*cell);c.fillStyle='#d4b37b';c.fillRect(12.6*cell,4.7*cell,.6*cell,.7*cell);}
+  if(region===0)for(const n of npcs){c.fillStyle='#f0cb70';c.beginPath();c.arc((n.x+.5)*cell,(n.y+.5)*cell,cell*.19,0,Math.PI*2);c.fill();}
+  if(region!==0)for(const foe of roamingEnemies){c.fillStyle='#ff625a';c.beginPath();c.arc((foe.x+.5)*cell,(foe.y+.5)*cell,cell*.22,0,Math.PI*2);c.fill();c.strokeStyle='#541d1b';c.stroke();}
+  c.fillStyle='#83d2ff';c.beginPath();c.arc((hero.x+.5)*cell,(hero.y+.5)*cell,cell*.28,0,Math.PI*2);c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();
+  $('worldMapRegion').textContent=regions[region].name+' · '+WORLD_SIZE+' × '+WORLD_SIZE;
+ }
+ $('navMap').onclick=()=>{worldMapPanel.classList.toggle('hidden');if(!worldMapPanel.classList.contains('hidden'))drawWorldMap();};
+ worldMapCanvas.addEventListener('pointerdown',ev=>{
+  if(worldMapPanel.classList.contains('hidden')||battle)return;
+  const r=worldMapCanvas.getBoundingClientRect(),x=Math.max(0,Math.min(WORLD_SIZE-1,Math.floor((ev.clientX-r.left)/r.width*WORLD_SIZE))),y=Math.max(0,Math.min(WORLD_SIZE-1,Math.floor((ev.clientY-r.top)/r.height*WORLD_SIZE)));
+  if(region===0){log('Безопасная зона Тихолесья: враги здесь не появляются.');}
+  walkTo(x,y);worldMapPanel.classList.add('hidden');
+ });
+ const mapUpdateObserver=()=>{if(!worldMapPanel.classList.contains('hidden'))drawWorldMap();};
+ const mapOriginalUpdate=update;update=function(){mapOriginalUpdate();mapUpdateObserver();};
+ canvas.addEventListener('pointerdown',ev=>{
  if(battle||!$('modal').classList.contains('hidden')||!$('create').classList.contains('hidden'))return;
  const p=pointToTile(ev);
  if(Math.abs(p.x-hero.x)+Math.abs(p.y-hero.y)<.2)return;
