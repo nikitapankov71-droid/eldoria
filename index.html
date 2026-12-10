@@ -104,4 +104,166 @@ $('town').onclick=()=>show(`<h2>Деревня Тихолесье</h2><p class="
 $('navQuests').onclick=()=>$('quest').click();$('quest').onclick=()=>show(`<h2>Задания</h2><div class="item"><b>Волки у старого тракта</b><p>Трактирщик просит разобраться с хищниками. Победи любого противника, чтобы выполнить поручение.</p>${questState.done?'<b class="uncommon">Выполнено</b>':questState.accepted?'<b>Выполняется</b>':'<button onclick="acceptQuest()">Взять задание</button>'}</div>`);window.acceptQuest=()=>{questState.accepted=true;log('Взято задание: «Волки у старого тракта».');show('<h2>Задание принято</h2><p>Победи противника в любом регионе.</p>')};
 $('begin').onclick=()=>{hero=freshHero();hero.name=$('name').value.trim()||'Странник';hero.race=$('race').value;hero.cls=$('class').value;if(hero.race==='Дварф'){hero.maxHp=115;hero.hp=115}else if(hero.race==='Орк'){hero.maxHp=110;hero.hp=110}else if(hero.race==='Эльф'){hero.maxHp=92;hero.hp=92}else if(hero.race==='Ящеролюд'){hero.maxHp=108;hero.hp=108}if(hero.cls==='Маг')hero.inventory.push('Дубовый посох');if(hero.cls==='Следопыт')hero.inventory.push('Охотничий лук');$('create').classList.add('hidden');log(hero.name+' начинает своё путешествие.');update()};
 $('save').onclick=()=>{localStorage.setItem('eldoria031',JSON.stringify({hero,region,questState,roamingEnemies,log:$('log').innerHTML}));log('Сохранение записано в память браузера.')};$('new').onclick=()=>{if(confirm('Начать новую игру? Сохранение будет удалено.')){localStorage.removeItem('eldoria02');localStorage.removeItem('eldoria03');location.reload()}};let saved=localStorage.getItem('eldoria031')||localStorage.getItem('eldoria03')||localStorage.getItem('eldoria02');if(saved){try{let s=JSON.parse(saved);hero=s.hero;region=s.region||0;questState=s.questState||questState;if(s.roamingEnemies)roamingEnemies.splice(0,roamingEnemies.length,...s.roamingEnemies);if(s.log)$('log').innerHTML=s.log;$('create').classList.add('hidden')}catch(e){}}resizeWorld();update();
-</script></body></html>
+</script>
+<!-- ELDORIA_V04_LIVING_WORLD -->
+<style>
+.v04-chip{display:inline-flex;gap:5px;align-items:center;padding:4px 7px;border:1px solid #71806d;border-radius:8px;background:#101a20e8;color:#f0dfb8;font-size:11px}
+.v04-night{position:absolute;inset:0;z-index:2;pointer-events:none;background:#07142b;opacity:0;mix-blend-mode:multiply;transition:opacity 1s}
+.v04-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.v04-actions button{min-height:40px}
+.v04-note{padding:8px;border:1px solid #596b60;background:#101a20;border-radius:8px;margin:7px 0}
+.v04-statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.v04-statgrid .item{margin:0}
+.v04-dungeon{background:linear-gradient(145deg,#272b35,#171b24);border-color:#77708b}
+</style>
+<div id="v04Night" class="v04-night"></div>
+<script>
+(()=>{
+'use strict';
+const v04={ticks:0,minutes:480,weather:'Ясно',dungeon:false,dungeonDepth:1,attributePoints:0,attributes:{Сила:1,Ловкость:1,Интеллект:1,Выносливость:1},skills:{'Мощный удар':0,'Меткость':0,'Живучесть':0},quest:{herbs:0,depth:0},lastNpcMove:0};
+const v04BaseUpdate=update;
+const v04BaseDraw=draw;
+const v04BaseCheckLevel=checkLevel;
+function v04Clock(){
+ v04.minutes=(v04.minutes+8)%1440;
+ if(v04.minutes===0)hero.day++;
+ const h=Math.floor(v04.minutes/60),m=v04.minutes%60;
+ const night=(h>=20||h<6),dawn=(h>=6&&h<8),dusk=(h>=18&&h<20);
+ const overlay=$('v04Night');if(overlay)overlay.style.opacity=night?'.34':dawn||dusk?'.12':'0';
+ $('locationLine').textContent=regions[region].desc+' · день '+hero.day+' · '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+function v04WorldStep(){
+ v04.ticks++;v04Clock();
+ if(v04.ticks%3===0){
+  for(const n of npcs){if(region===0&&Math.random()<.42){const dx=Math.floor(Math.random()*3)-1,dy=Math.floor(Math.random()*3)-1;n.x=Math.max(6,Math.min(10,n.x+dx));n.y=Math.max(1,Math.min(5,n.y+dy));}}
+ }
+ if(v04.ticks%2===0){
+  for(const foe of roamingEnemies){
+   const dist=Math.abs(foe.x-hero.x)+Math.abs(foe.y-hero.y);
+   if(dist<=4){const dx=Math.sign(hero.x-foe.x),dy=Math.sign(hero.y-foe.y);if(Math.random()<.65){if(Math.abs(hero.x-foe.x)>Math.abs(hero.y-foe.y))foe.x=Math.max(0,Math.min(11,foe.x+dx));else foe.y=Math.max(0,Math.min(11,foe.y+dy));}}
+   else if(Math.random()<.55){foe.x=Math.max(0,Math.min(11,foe.x+Math.floor(Math.random()*3)-1));foe.y=Math.max(0,Math.min(11,foe.y+Math.floor(Math.random()*3)-1));}
+  }
+ }
+ const closeFoe=roamingEnemies.find(f=>Math.abs(f.x-hero.x)+Math.abs(f.y-hero.y)<=1);
+ if(closeFoe&&!battle){log(closeFoe.name+' настиг тебя!');startBattle();}
+}
+move=function(dx,dy){
+ if(battle)return;
+ const nx=Math.max(0,Math.min(11,hero.x+dx)),ny=Math.max(0,Math.min(11,hero.y+dy));
+ if(nx===hero.x&&ny===hero.y)return;
+ hero.x=nx;hero.y=ny;v04WorldStep();
+ if(!battle&&Math.random()<.07){hero.inventory.push('Лечебное зелье');log('В траве найдено лечебное растение.');}
+ update();
+};
+draw=function(){v04BaseDraw();};
+function v04EffectiveStats(){
+ const s=stats();
+ return {atk:s.atk+v04.attributes.Сила*2+v04.skills['Мощный удар'],def:s.def+Math.floor(v04.attributes.Выносливость/2),max:s.max+v04.attributes.Выносливость*4};
+}
+update=function(){
+ v04BaseUpdate();
+ const el=$('v04WorldInfo');
+ if(el)el.textContent=(v04.minutes>=1200||v04.minutes<360?'🌙 Ночь':v04.minutes<480?'🌅 Рассвет':v04.minutes<1080?'☀️ День':'🌇 Вечер')+' · '+v04.weather;
+};
+checkLevel=function(){
+ const old=hero.level;v04BaseCheckLevel();
+ if(hero.level>old){v04.attributePoints+=(hero.level-old)*2;log('Получено 2 очка характеристик. Открой меню героя, чтобы распределить их.');}
+};
+function addWorldUI(){
+ const head=document.querySelector('.scenehead');
+ if(head&&!$('v04WorldInfo')){const p=document.createElement('div');p.id='v04WorldInfo';p.className='sub';head.appendChild(p);}
+ const nav=document.querySelector('.bottom-nav');
+ if(nav&&!$('v04DungeonBtn')){const b=document.createElement('button');b.className='nav-btn';b.id='v04DungeonBtn';b.innerHTML='<span class="ico">⚒️</span><span>Подземелье</span>';b.onclick=dungeonUI;nav.appendChild(b);}
+ const hud=document.querySelector('.top-hud');
+ if(hud&&!$('v04LevelChip')){const c=document.createElement('div');c.id='v04LevelChip';c.className='hud-chip';c.innerHTML='<strong>Характеристики</strong><div id="v04WorldInfo" class="sub"></div>';hud.appendChild(c);}
+}
+function characterV04(){
+ const a=v04.attributes;
+ show('<h2>'+hero.name+' · уровень '+hero.level+'</h2><p class="sub">'+hero.race+' · '+hero.cls+' · очки распределения: <b>'+v04.attributePoints+'</b></p><div class="v04-statgrid">'+Object.keys(a).map(k=>'<div class="item"><b>'+k+'</b><p>Значение: '+a[k]+'</p><button onclick="v04Raise(\\''+k+'\\')" '+(v04.attributePoints<=0?'disabled':'')+'>Повысить +1</button></div>').join('')+'</div><div class="v04-note">Атака '+v04EffectiveStats().atk+' · Защита '+v04EffectiveStats().def+' · Макс. здоровье '+v04EffectiveStats().max+'</div><h3>Навыки</h3>'+Object.keys(v04.skills).map(k=>'<div class="item">'+k+': '+v04.skills[k]+'</div>').join(''));
+}
+window.v04Raise=k=>{if(v04.attributePoints<=0||!(k in v04.attributes))return;v04.attributes[k]++;v04.attributePoints--;if(k==='Выносливость'){hero.maxHp+=4;hero.hp+=4;}characterV04();update();};
+function npcV04UI(){
+ const near=nearbyNPCs();
+ if(!near.length){show('<h2>NPC поблизости</h2><p>Поблизости никого нет. Жители перемещаются по деревне в течение дня.</p>');return;}
+ show('<h2>Жители Тихолесья</h2><p class="sub">Поговори с жителями, чтобы узнать о мире.</p>'+near.map((n,i)=>'<div class="item"><b>'+n.name+'</b> · '+n.role+'<p>'+n.about+'</p><button onclick="v04Talk('+i+')">Поговорить</button></div>').join(''));
+}
+window.v04Talk=i=>{
+ const n=nearbyNPCs()[i];if(!n)return;
+ if(n.role==='Торговец'||n.role==='Кузнец'){$('town').click();return;}
+ if(n.role==='Трактирщик'){$('quest').click();return;}
+ show('<h2>'+n.name+' · '+n.role+'</h2><p>'+n.about+'</p><p>«В старых руинах за трактом слышны шаги. Говорят, там спрятаны вещи прежних королей».</p><button onclick="v04AcceptHerbQuest()">Взять поручение: собрать травы</button>');
+};
+window.v04AcceptHerbQuest=()=>{v04.quest.herbs=1;log('Новое поручение: найди 3 лечебные травы в лесу.');show('<h2>Поручение принято</h2><p>Исследуй лес. Найденные растения будут отмечены в журнале.</p>');};
+function dungeonUI(){
+ show('<h2>Старые катакомбы</h2><div class="v04-note v04-dungeon"><b>Подземелье · уровень опасности '+(hero.level+v04.dungeonDepth)+'</b><p>Под деревней обнаружен древний вход. Внутри темно, а из глубины доносится рычание.</p><p>Глубина: '+v04.dungeonDepth+' · найдено реликвий: '+v04.quest.depth+'</p></div><div class="v04-actions"><button onclick="v04EnterDungeon()">Спуститься ниже</button><button onclick="v04LeaveDungeon()">Вернуться на поверхность</button><button onclick="v04DungeonChest()">Обыскать зал</button></div>');
+}
+window.v04EnterDungeon=()=>{
+ v04.dungeon=true;region=regions.length-1;hero.x=4;hero.y=4;
+ log('Ты спустился в катакомбы, уровень '+v04.dungeonDepth+'.');
+ close();update();
+};
+window.v04LeaveDungeon=()=>{v04.dungeon=false;region=0;hero.x=8;hero.y=5;log('Ты вернулся в Тихолесье.');close();update();};
+window.v04DungeonChest=()=>{
+ if(!v04.dungeon){log('Сначала войди в подземелье.');return;}
+ const roll=Math.random();
+ if(roll<.42){hero.coins+=18+v04.dungeonDepth*5;v04.quest.depth++;log('В сундуке найдены монеты и древняя реликвия!');}
+ else if(roll<.78){hero.inventory.push('Лечебное зелье');log('В сундуке найдено лечебное зелье.');}
+ else{log('Сундук оказался ловушкой!');hero.hp=Math.max(1,hero.hp-12);}
+ update();dungeonUI();
+};
+function battleV04(){
+ if(!battle)return;
+ const b=battle,e=b.enemy;
+ let cells='';
+ for(let y=0;y<6;y++)for(let x=0;x<8;x++){
+  let cl='cell',sym='';
+  if(b.blocks.some(p=>p[0]===x&&p[1]===y)){cl+=' block';sym='▧';}
+  if(hero.x===x&&hero.y===y){cl+=' hero';sym='🛡️';}
+  if(e.x===x&&e.y===y){cl+=' foe';sym='👹';}
+  cells+='<button class="'+cl+'" onclick="selectCell('+x+','+y+')">'+sym+'</button>';
+ }
+ show('<h2>Тактическое сражение</h2><div class="battlehud"><div class="item"><b>'+hero.name+'</b><br>HP '+hero.hp+'/'+v04EffectiveStats().max+'<br>Движение: '+b.moves+'</div><div class="item"><b>'+e.name+'</b><br>HP '+e.hp+'/'+e.max+'<br>Атака '+e.atk+'</div></div><p class="sub">Перемещайся по клеткам. Выбери часть тела противника для точечного удара.</p><div class="battlegrid">'+cells+'</div><div class="v04-actions"><button onclick="v04Aim(\\'Голова\\')">Голова</button><button onclick="v04Aim(\\'Грудь\\')">Грудь</button><button onclick="v04Aim(\\'Руки\\')">Руки</button><button onclick="v04Aim(\\'Ноги\\')">Ноги</button></div><div class="actions"><button onclick="battleAttack(false)">Обычная атака</button><button onclick="v04SkillAttack()">Сильный удар</button><button onclick="battleGuard()">Защита</button><button onclick="battlePotion()">Зелье</button><button onclick="endTurn()">Завершить ход</button><button onclick="retreat()">Отступить</button></div><div class="v04-note">Цель атаки: <b id="v04AimLabel">Грудь</b></div>');
+}
+v04.aim='Грудь';
+window.v04Aim=k=>{v04.aim=k;$('v04AimLabel').textContent=k;};
+window.v04SkillAttack=()=>{
+ if(!battle||battle.turn!=='hero')return;
+ const d=Math.abs(hero.x-battle.enemy.x)+Math.abs(hero.y-battle.enemy.y);
+ if(d>1){log('Нужно подойти ближе.');return;}
+ const damage=Math.max(1,v04EffectiveStats().atk+7+Math.floor(Math.random()*5));
+ battle.enemy.hp=Math.max(0,battle.enemy.hp-damage);
+ log('Прицельный удар ('+v04.aim+'): '+damage+' урона.');
+ if(battle.enemy.hp<=0){winBattle();return;}
+ enemyTurn();
+};
+const v04OriginalStartBattle=startBattle;
+startBattle=function(){
+ v04OriginalStartBattle();
+ if(battle){battle.enemy.max+=v04.dungeon?20:0;battle.enemy.hp=battle.enemy.max;battle.enemy.atk+=v04.dungeon?5:0;battleUI();}
+};
+battleUI=battleV04;
+const v04OriginalWin=winBattle;
+winBattle=function(){
+ const before=hero.level;
+ v04OriginalWin();
+ if(hero.level>before)v04.attributePoints+=(hero.level-before)*2;
+ if(v04.dungeon&&Math.random()<.5){hero.inventory.push('Древняя реликвия');v04.quest.depth++;log('Выпала древняя реликвия!');}
+ update();
+};
+function saveV04(){
+ localStorage.setItem('eldoria04',JSON.stringify({hero,region,questState,roamingEnemies,log:$('log').innerHTML,v04}));
+ log('Сохранение Eldoria 0.4 записано на устройстве.');
+}
+$('save').onclick=saveV04;
+const v04OldSave=localStorage.getItem('eldoria04');
+if(v04OldSave){
+ try{const s=JSON.parse(v04OldSave);if(s.v04)Object.assign(v04,s.v04);if(s.v04&&s.v04.attributes)v04.attributes=Object.assign(v04.attributes,s.v04.attributes);if(s.hero)hero=s.hero;if(typeof s.region==='number')region=s.region;if(s.questState)questState=s.questState;if(s.roamingEnemies)roamingEnemies.splice(0,roamingEnemies.length,...s.roamingEnemies);if(s.log)$('log').innerHTML=s.log;$('create').classList.add('hidden');}catch(e){console.warn('Eldoria 0.4 save load failed',e);}
+}
+$('navNpc').onclick=npcV04UI;
+$('navMenu').onclick=()=>show('<h2>Меню приключения</h2><div class="v04-actions"><button onclick="characterUI()">Персонаж</button><button onclick="v04ShowCharacter()">Характеристики</button><button onclick="document.getElementById(\\'regions\\').click()">Карта регионов</button><button onclick="document.getElementById(\\'town\\').click()">Поселение</button><button onclick="v04DungeonOpen()">Подземелье</button><button onclick="document.getElementById(\\'save\\').click()">Сохранить</button></div>');
+window.v04ShowCharacter=characterV04;window.v04DungeonOpen=dungeonUI;
+addWorldUI();v04Clock();update();
+})();
+</script>
+
+</body></html>
