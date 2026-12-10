@@ -27,6 +27,7 @@ button,select,input{font:inherit;color:inherit;background:#344953;border:1px sol
 <button class="nav-btn" id="navBag"><span class="ico">🎒</span><span>Рюкзак</span><span class="count" id="bagCount">0 предметов</span></button>
 <button class="nav-btn" id="navQuests"><span class="ico">📜</span><span>Задания</span><span class="count" id="questCount">0 активных</span></button>
 <button class="nav-btn" id="navNpc"><span class="ico">👥</span><span>NPC рядом</span><span class="count" id="npcCount">0 рядом</span></button>
+<button class="nav-btn" id="navDungeon" onclick="v04DungeonOpen()"><span class="ico">⛏️</span><span>Подземелье</span></button>
 </nav></div>
 <div class="modal" id="create"><div class="dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><button class="wide" id="begin">Начать приключение</button></div></div>
 <div class="modal hidden" id="modal"><div class="dialog"><div id="content"></div><button class="wide" id="close" style="margin-top:9px">Закрыть</button></div></div>
@@ -40,9 +41,32 @@ const npcs=[{name:'Мирон',role:'Торговец',x:8,y:2,about:'У Мир�
 function freshHero(){return{name:'Эйран',race:'Человек',cls:'Воин',x:4,y:4,level:1,xp:0,hp:100,maxHp:100,parts:Object.fromEntries(parts.map(p=>[p,100])),gear:{'Шлем':'—','Маска':'—','Грудь':'Кожаная броня','Руки':'Кожаные наручи','Ноги':'Дорожные сапоги','Амулет':'—','Кольцо 1':'—','Кольцо 2':'—','Оружие 1':'Ржавый меч','Оружие 2':'—','Рюкзак':'Походный мешок'},potions:3,coins:25,day:1,inventory:['Лечебное зелье','Лечебное зелье','Лечебное зелье']}}
 hero=freshHero();function log(t){$('log').innerHTML+=' <br>› '+t;$('log').scrollTop=$('log').scrollHeight}function item(name){return itemDB.find(i=>i.name===name)||{atk:0,def:0,hp:0,price:0,rarity:'common'}}function stats(){let atk=5,def=0,hp=0;Object.values(hero.gear).forEach(n=>{let i=item(n);atk+=i.atk||0;def+=i.def||0;hp+=i.hp||0});return{atk,def,max:hero.maxHp+hp}}
 function iso(x,y){return{x:canvas.width/2+(x-y)*29,y:105+(x+y)*15}}function diamond(p,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+29,p.y+15);ctx.lineTo(p.x,p.y+30);ctx.lineTo(p.x-29,p.y+15);ctx.closePath();ctx.fill();ctx.strokeStyle='#253b30';ctx.stroke()}
+function drawPolyPerson(q,kind,color,phase){
+ const bob=Math.sin(phase)*1.8,step=Math.sin(phase)*4;
+ ctx.save();ctx.translate(q.x,q.y+bob);
+ ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(0,7,10,4,0,0,Math.PI*2);ctx.fill();
+ const leg=kind==='monster'?'#51413a':kind==='npc'?'#4b4037':'#4a4b57';
+ ctx.fillStyle=leg;ctx.beginPath();ctx.moveTo(-5,-10);ctx.lineTo(-2,-10);ctx.lineTo(-3+step,-1);ctx.lineTo(-7+step,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#292e37';ctx.beginPath();ctx.moveTo(2,-10);ctx.lineTo(5,-10);ctx.lineTo(7-step,-1);ctx.lineTo(3-step,0);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#8c765f';ctx.beginPath();ctx.moveTo(-7,-12);ctx.lineTo(-6,-19);ctx.lineTo(5,-19);ctx.lineTo(7,-12);ctx.lineTo(4,-9);ctx.lineTo(-5,-9);ctx.closePath();ctx.fill();
+ ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-7,-20);ctx.lineTo(-5,-30);ctx.lineTo(0,-33);ctx.lineTo(6,-30);ctx.lineTo(8,-20);ctx.lineTo(4,-13);ctx.lineTo(-5,-13);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ffffff25';ctx.beginPath();ctx.moveTo(-5,-29);ctx.lineTo(0,-33);ctx.lineTo(2,-16);ctx.lineTo(-4,-17);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#6b5545';ctx.beginPath();ctx.moveTo(-8,-28);ctx.lineTo(-12,-19+step*.25);ctx.lineTo(-8,-16);ctx.lineTo(-5,-23);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#a98769';ctx.beginPath();ctx.moveTo(7,-28);ctx.lineTo(11,-20-step*.25);ctx.lineTo(8,-16);ctx.lineTo(5,-23);ctx.closePath();ctx.fill();
+ ctx.fillStyle=kind==='monster'?'#a95b49':'#d7ad87';ctx.beginPath();ctx.moveTo(-5,-43);ctx.lineTo(-3,-49);ctx.lineTo(3,-49);ctx.lineTo(6,-43);ctx.lineTo(5,-34);ctx.lineTo(-4,-34);ctx.closePath();ctx.fill();
+ ctx.fillStyle=kind==='monster'?'#6d342f':'#392d29';ctx.beginPath();ctx.moveTo(-6,-44);ctx.lineTo(-4,-51);ctx.lineTo(3,-52);ctx.lineTo(7,-45);ctx.lineTo(3,-46);ctx.lineTo(-2,-48);ctx.closePath();ctx.fill();
+ if(kind==='monster'){ctx.fillStyle='#e65d50';ctx.beginPath();ctx.moveTo(-4,-41);ctx.lineTo(-2,-40);ctx.lineTo(-3,-38);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(3,-41);ctx.lineTo(5,-40);ctx.lineTo(4,-38);ctx.closePath();ctx.fill();ctx.fillStyle='#e6d5bd';ctx.beginPath();ctx.moveTo(-4,-51);ctx.lineTo(-8,-57);ctx.lineTo(-1,-53);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(4,-51);ctx.lineTo(8,-57);ctx.lineTo(2,-53);ctx.closePath();ctx.fill();}
+ else{ctx.fillStyle='#f1d6a5';ctx.fillRect(-3,-41,2,2);ctx.fillRect(2,-41,2,2);ctx.fillStyle='#604b3d';ctx.fillRect(-2,-36,4,1);}
+ ctx.fillStyle='#c2a16a';ctx.beginPath();ctx.moveTo(-6,-29);ctx.lineTo(0,-32);ctx.lineTo(6,-29);ctx.lineTo(5,-18);ctx.lineTo(0,-15);ctx.lineTo(-5,-18);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#e3c88c';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-4,-28);ctx.lineTo(0,-23);ctx.lineTo(4,-28);ctx.stroke();
+ if(kind==='hero'){ctx.strokeStyle='#c9d2dc';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(9,-20);ctx.lineTo(14,-38);ctx.stroke();ctx.fillStyle='#d9e2e8';ctx.beginPath();ctx.moveTo(14,-38);ctx.lineTo(17,-44);ctx.lineTo(16,-36);ctx.closePath();ctx.fill();}
+ ctx.restore();
+}
+let animClock=0;
 function draw(){
+animClock+=0.12;
 ctx.clearRect(0,0,canvas.width,canvas.height);
-const scale=Math.max(canvas.width/640,canvas.height/430);
+const scale=Math.max(canvas.width/640,canvas.height/430)*0.78;
 ctx.save();
 ctx.translate((canvas.width-640*scale)/2,(canvas.height-430*scale)/2);
 ctx.scale(scale,scale);
@@ -55,22 +79,16 @@ for(let y=0;y<12;y++)for(let x=0;x<12;x++){
  if((x*5+y*11)%27===0){ctx.fillStyle='#858477';ctx.fillRect(p.x-7,p.y-5,14,7)}
 }
 ctx.strokeStyle='#c1a477';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(iso(1,6).x,iso(1,6).y+3);ctx.lineTo(iso(10,6).x,iso(10,6).y+3);ctx.stroke();
-// NPCs and village props
+// Village props and detailed low-poly characters
 if(region===0){
- let v=iso(8,2);ctx.fillStyle='#9b754e';ctx.fillRect(v.x-12,v.y-20,24,20);ctx.fillStyle='#c5a36d';ctx.fillRect(v.x-15,v.y-27,30,9);ctx.fillStyle='#f0d5a0';ctx.fillRect(v.x-3,v.y-10,6,10);
- for(const n of npcs){let q=iso(n.x,n.y);ctx.fillStyle='#0007';ctx.fillRect(q.x-5,q.y+5,10,3);ctx.fillStyle=n.role==='Кузнец'?'#9b7958':n.role==='Травница'?'#739b69':n.role==='Трактирщик'?'#b18b5c':'#648eaa';ctx.fillRect(q.x-4,q.y-13,8,13);ctx.fillStyle='#e2bd91';ctx.fillRect(q.x-3,q.y-20,6,7);ctx.fillStyle='#3b3028';ctx.fillRect(q.x-3,q.y-21,6,3)}
+ let v=iso(8,2);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(v.x,v.y+4,20,7,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#76553a';ctx.beginPath();ctx.moveTo(v.x-15,v.y-7);ctx.lineTo(v.x-12,v.y-25);ctx.lineTo(v.x+12,v.y-25);ctx.lineTo(v.x+15,v.y-7);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#bd9360';ctx.beginPath();ctx.moveTo(v.x-19,v.y-25);ctx.lineTo(v.x,v.y-42);ctx.lineTo(v.x+19,v.y-25);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#ead3a1';ctx.fillRect(v.x-3,v.y-17,6,10);
+ for(let i=0;i<npcs.length;i++){const n=npcs[i],q=iso(n.x,n.y);drawPolyPerson(q,'npc',n.role==='Кузнец'?'#8b7765':n.role==='Травница'?'#4d9266':n.role==='Трактирщик'?'#ad8051':'#5b87a4',animClock+i*.8);}
 }
-// Hostile units are visible in the world before combat starts.
-for(const foe of roamingEnemies){
- let q=iso(foe.x,foe.y);ctx.fillStyle='#0008';ctx.fillRect(q.x-7,q.y+6,14,4);
- ctx.fillStyle='#a83f3b';ctx.fillRect(q.x-6,q.y-13,12,13);
- ctx.fillStyle='#f1c0a0';ctx.fillRect(q.x-4,q.y-20,8,7);
- ctx.fillStyle='#ff625a';ctx.fillRect(q.x-2,q.y-18,2,2);ctx.fillRect(q.x+2,q.y-18,2,2);
- ctx.fillStyle='#ffe0b0';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('!',q.x,q.y-25);
-}
-let p=iso(hero.x,hero.y);ctx.fillStyle='#0008';ctx.fillRect(p.x-8,p.y+8,16,5);
-ctx.fillStyle=hero.cls==='Маг'?'#7774c9':hero.cls==='Следопыт'?'#679452':'#98744e';ctx.fillRect(p.x-7,p.y-15,14,20);
-ctx.fillStyle='#d9b48b';ctx.fillRect(p.x-5,p.y-25,10,11);ctx.fillStyle='#f0d7a4';ctx.fillRect(p.x-3,p.y-21,2,2);ctx.fillRect(p.x+2,p.y-21,2,2);
+for(const foe of roamingEnemies){const q=iso(foe.x,foe.y);drawPolyPerson(q,'monster','#8d4942',animClock+foe.x);}
+const p=iso(hero.x,hero.y);drawPolyPerson(p,'hero',hero.cls==='Маг'?'#655bb0':hero.cls==='Следопыт'?'#477e50':'#98744e',animClock);
 ctx.restore();
 // Minimap: full region overview, blue player marker, red hostile markers.
 mctx.clearRect(0,0,mini.width,mini.height);
@@ -107,7 +125,7 @@ $('save').onclick=()=>{localStorage.setItem('eldoria031',JSON.stringify({hero,re
 </script>
 <!-- ELDORIA_V04_LIVING_WORLD -->
 <style>
-.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.nav-btn{font-size:10px}.v04-chip{display:inline-flex;gap:5px;align-items:center;padding:4px 7px;border:1px solid #71806d;border-radius:8px;background:#101a20e8;color:#f0dfb8;font-size:11px}
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.nav-btn{font-size:10px}.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.v04-chip{display:inline-flex;gap:5px;align-items:center;padding:4px 7px;border:1px solid #71806d;border-radius:8px;background:#101a20e8;color:#f0dfb8;font-size:11px}
 .v04-night{position:absolute;inset:0;z-index:2;pointer-events:none;background:#07142b;opacity:0;mix-blend-mode:multiply;transition:opacity 1s}
 .v04-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
 .v04-actions button{min-height:40px}
@@ -170,6 +188,7 @@ checkLevel=function(){
  const old=hero.level;v04BaseCheckLevel();
  if(hero.level>old){v04.attributePoints+=(hero.level-old)*2;log('Получено 2 очка характеристик. Открой меню героя, чтобы распределить их.');}
 };
+window.v04StepWorld=v04WorldStep;
 function addWorldUI(){
  const head=document.querySelector('.scenehead');
  if(head&&!$('v04WorldInfo')){const p=document.createElement('div');p.id='v04WorldInfo';p.className='sub';head.appendChild(p);}
@@ -261,4 +280,56 @@ addWorldUI();v04Clock();update();
 })();
 </script>
 
+<!-- ELDORIA_040_TAP_MOVE_POLY -->
+<style>
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav-btn{font-size:10px}
+#navDungeon{border-color:#b89a5c;background:linear-gradient(180deg,#655337,#30271e)}
+#world{touch-action:pan-x pan-y;cursor:crosshair}
+@media(max-width:390px){.bottom-nav{gap:4px;padding-left:4px;padding-right:4px}.nav-btn{font-size:9px}.nav-btn .ico{font-size:18px}}
+</style>
+<script>
+(()=>{
+'use strict';
+let walk=null,frame=0,lastTileX=0,lastTileY=0;
+function stopWalk(){if(frame)cancelAnimationFrame(frame);frame=0;walk=null;}
+function pointToTile(ev){
+ const r=canvas.getBoundingClientRect(),px=(ev.clientX-r.left)*canvas.width/r.width,py=(ev.clientY-r.top)*canvas.height/r.height;
+ const scale=Math.max(canvas.width/640,canvas.height/430)*.78;
+ const ox=(canvas.width-640*scale)/2,oy=(canvas.height-430*scale)/2;
+ const hp=iso(hero.x,hero.y);
+ const wx=(px-ox)/scale-(320-hp.x),wy=(py-oy)/scale-(215-hp.y);
+ const u=(wx-canvas.width/2)/29,v=(wy-105)/15;
+ return {x:Math.max(0,Math.min(11,Math.round((u+v)/2))),y:Math.max(0,Math.min(11,Math.round((v-u)/2)))};
+}
+function walkTo(tx,ty){
+ if(battle||!Number.isFinite(tx)||!Number.isFinite(ty))return;
+ stopWalk();
+ const sx=hero.x,sy=hero.y,dist=Math.hypot(tx-sx,ty-sy);
+ if(dist<.1)return;
+ walk={sx,sy,tx,ty,start:performance.now(),duration:Math.max(220,dist*230)};
+ lastTileX=Math.floor(sx);lastTileY=Math.floor(sy);
+ const tick=now=>{
+  if(!walk||battle){stopWalk();return;}
+  const t=Math.min(1,(now-walk.start)/walk.duration),ease=t*t*(3-2*t);
+  hero.x=walk.sx+(walk.tx-walk.sx)*ease;hero.y=walk.sy+(walk.ty-walk.sy)*ease;
+  const ix=Math.floor(hero.x+.5),iy=Math.floor(hero.y+.5);
+  if(ix!==lastTileX||iy!==lastTileY){lastTileX=ix;lastTileY=iy;if(window.v04StepWorld)window.v04StepWorld();}
+  update();
+  if(t<1){frame=requestAnimationFrame(tick);}else{hero.x=walk.tx;hero.y=walk.ty;stopWalk();update();}
+ };
+ frame=requestAnimationFrame(tick);
+}
+canvas.addEventListener('pointerdown',ev=>{
+ if(battle||!$('modal').classList.contains('hidden')||!$('create').classList.contains('hidden'))return;
+ const p=pointToTile(ev);
+ if(Math.abs(p.x-hero.x)+Math.abs(p.y-hero.y)<.2)return;
+ walkTo(p.x,p.y);
+});
+document.querySelectorAll('[data-move]').forEach(btn=>btn.addEventListener('click',()=>stopWalk()));
+const oldMove=window.move;
+window.move=(dx,dy)=>{stopWalk();oldMove(dx,dy);};
+window.v04DungeonOpen=window.v04DungeonOpen||(()=>alert('Подземелье загружается. Обнови страницу.'));
+})();
+</script>
 </body></html>
