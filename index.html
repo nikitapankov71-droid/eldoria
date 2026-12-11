@@ -107,7 +107,39 @@ function drawPolyPerson(q,kind,color,phase){
  }else{
   poly([[-9,-39],[-13,-42],[-10,-46],[-6,-40]],'#78534a');
  }
- ctx.restore();
+   // Fine faceted armor: extra plates, rivets, straps, pouches and face planes.
+  poly([[-8,-37],[-5,-40],[-2,-38],[-3,-33],[-7,-31]],monster?'#88483f':'#c3b28c');
+  poly([[8,-37],[5,-40],[2,-38],[3,-33],[7,-31]],monster?'#623b38':'#7f8e91');
+  poly([[-6,-32],[-3,-34],[-1,-31],[-3,-27],[-7,-28]],metal);
+  poly([[6,-32],[3,-34],[1,-31],[3,-27],[7,-28]],metal);
+  poly([[-4,-28],[-1,-30],[1,-28],[0,-24],[-3,-24]],'#b69b6b');
+  poly([[4,-28],[1,-30],[-1,-28],[0,-24],[3,-24]],'#766348');
+  poly([[-11,-34],[-14,-36],[-16,-32],[-13,-29]],'#b59b70');
+  poly([[11,-34],[14,-36],[16,-32],[13,-29]],'#b59b70');
+  poly([[-17,-25],[-14,-27],[-12,-23],[-14,-20],[-18,-21]],'#a88e69');
+  poly([[17,-25],[14,-27],[12,-23],[14,-20],[18,-21]],'#a88e69');
+  poly([[-5,-18],[-2,-19],[0,-17],[-2,-14],[-6,-14]],'#493d32');
+  poly([[5,-18],[2,-19],[0,-17],[2,-14],[6,-14]],'#493d32');
+  poly([[-9,-10],[-5,-12],[-2,-9],[-4,-5],[-10,-5]],'#5a5147');
+  poly([[9,-10],[5,-12],[2,-9],[4,-5],[10,-5]],'#5a5147');
+  poly([[-5,-54],[-2,-56],[1,-55],[-1,-52],[-5,-51]],monster?'#b66a58':'#e2bd98');
+  poly([[2,-55],[5,-54],[6,-51],[3,-50],[1,-52]],monster?'#7c3d38':'#a97e61');
+  poly([[-2,-47],[0,-46],[2,-47],[1,-45],[-1,-45]],'#5b4038');
+  if(kind==='hero'){
+   poly([[-10,-39],[-14,-41],[-13,-45],[-9,-43]],'#a7b6ba');
+   poly([[10,-39],[14,-41],[13,-45],[9,-43]],'#73858d');
+   poly([[-4,-39],[0,-42],[4,-39],[2,-36],[-2,-36]],'#d5c18b');
+   poly([[-3,-21],[0,-23],[3,-21],[2,-18],[-2,-18]],'#d9b96f');
+  }else if(npc){
+   poly([[-8,-57],[-4,-63],[1,-64],[6,-60],[8,-56],[4,-54],[-5,-54]],'#65513e');
+   poly([[-8,-34],[-11,-31],[-9,-28],[-6,-30]],'#d4b77e');
+   poly([[8,-34],[11,-31],[9,-28],[6,-30]],'#d4b77e');
+  }else{
+   poly([[-8,-58],[-12,-62],[-7,-60],[-4,-56]],'#d9c8a9');
+   poly([[8,-58],[12,-62],[7,-60],[4,-56]],'#d9c8a9');
+   poly([[-3,-30],[0,-32],[3,-30],[2,-27],[-2,-27]],'#a74c43');
+  }
+ctx.restore();
 }
 let animClock=0;
 function drawLowPolyBuilding(b){
@@ -172,7 +204,8 @@ for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
 }
 ctx.strokeStyle='#c1a477';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(iso(1,10).x,iso(1,6).y+3);ctx.lineTo(iso(18,10).x,iso(10,6).y+3);ctx.stroke();
 // Village props and detailed low-poly characters
-if(region===0){
+if(region===0){buildings.forEach(drawLowPolyBuilding);}
+ if(region===0){
  let v=iso(8,2);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(v.x,v.y+4,20,7,0,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#76553a';ctx.beginPath();ctx.moveTo(v.x-15,v.y-7);ctx.lineTo(v.x-12,v.y-25);ctx.lineTo(v.x+12,v.y-25);ctx.lineTo(v.x+15,v.y-7);ctx.closePath();ctx.fill();
  ctx.fillStyle='#bd9360';ctx.beginPath();ctx.moveTo(v.x-19,v.y-25);ctx.lineTo(v.x,v.y-42);ctx.lineTo(v.x+19,v.y-25);ctx.closePath();ctx.fill();
@@ -260,6 +293,7 @@ function v04WorldStep(){
 }
 move=function(dx,dy){
  if(battle)return;
+ if(insideBuilding){hero.x=Math.max(0,Math.min(4,hero.x+dx));hero.y=Math.max(0,Math.min(4,hero.y+dy));update();return;}
  const nx=Math.max(0,Math.min(WORLD_SIZE-1,hero.x+dx)),ny=Math.max(0,Math.min(WORLD_SIZE-1,hero.y+dy));
  if(nx===hero.x&&ny===hero.y)return;
  hero.x=nx;hero.y=ny;v04WorldStep();
@@ -446,11 +480,41 @@ const worldMapPanel=$('worldMapPanel'),worldMapCanvas=$('worldMapCanvas'),worldM
   if(region===0){log('Безопасная зона Тихолесья: враги здесь не появляются.');}
   walkTo(x,y);worldMapPanel.classList.add('hidden');
  });
- const mapUpdateObserver=()=>{if(!worldMapPanel.classList.contains('hidden'))drawWorldMap();};
+ function updateBuildingUI(){
+ const panel=$('buildingAction'),enter=$('enterBuilding'),leave=$('leaveBuilding');
+ if(insideBuilding){
+  panel.classList.remove('hidden');$('buildingActionName').textContent=insideBuilding.name;$('buildingActionHint').textContent=insideBuilding.desc;
+  enter.classList.add('hidden');leave.classList.remove('hidden');
+  $('regionTitle').textContent=insideBuilding.name;$('locationLine').textContent='Внутри здания · безопасное место';
+ }else if(selectedBuilding){
+  const d=Math.abs(hero.x-selectedBuilding.x)+Math.abs(hero.y-selectedBuilding.y);
+  if(d<=2){panel.classList.remove('hidden');$('buildingActionName').textContent=selectedBuilding.name;$('buildingActionHint').textContent=selectedBuilding.desc;enter.classList.remove('hidden');leave.classList.add('hidden');}
+  else panel.classList.add('hidden');
+ }else panel.classList.add('hidden');
+}
+$('enterBuilding').onclick=()=>{
+ if(!selectedBuilding||insideBuilding)return;
+ outsidePosition={x:hero.x,y:hero.y};insideBuilding=selectedBuilding;hero.x=2;hero.y=2;
+ log('Ты вошёл: '+insideBuilding.name+'.');update();
+};
+$('leaveBuilding').onclick=()=>{
+ if(!insideBuilding)return;
+ const name=insideBuilding.name;insideBuilding=null;selectedBuilding=null;
+ hero.x=outsidePosition?.x??9;hero.y=outsidePosition?.y??9;outsidePosition=null;
+ log('Ты вышел из здания: '+name+'.');update();
+};
+const mapUpdateObserver=()=>{if(!worldMapPanel.classList.contains('hidden'))drawWorldMap();updateBuildingUI();};
  const mapOriginalUpdate=update;update=function(){mapOriginalUpdate();mapUpdateObserver();};
  canvas.addEventListener('pointerdown',ev=>{
- if(battle||!$('modal').classList.contains('hidden')||!$('create').classList.contains('hidden'))return;
+ if(battle||insideBuilding||!$('modal').classList.contains('hidden')||!$('create').classList.contains('hidden'))return;
  const p=pointToTile(ev);
+ const tappedBuilding=region===0?buildings.find(b=>Math.abs(p.x-b.x)<=1&&Math.abs(p.y-b.y)<=1):null;
+ if(tappedBuilding){
+  selectedBuilding=tappedBuilding;
+  const distance=Math.abs(hero.x-tappedBuilding.x)+Math.abs(hero.y-tappedBuilding.y);
+  if(distance>2){const tx=tappedBuilding.x+(hero.x<=tappedBuilding.x?-1:1);walkTo(Math.max(0,Math.min(WORLD_SIZE-1,tx)),tappedBuilding.y);}
+  update();return;
+ }
  if(Math.abs(p.x-hero.x)+Math.abs(p.y-hero.y)<.2)return;
  walkTo(p.x,p.y);
 });
