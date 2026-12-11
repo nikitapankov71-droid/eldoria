@@ -509,7 +509,9 @@ const mapUpdateObserver=()=>{if(!worldMapPanel.classList.contains('hidden'))draw
  canvas.addEventListener('pointerdown',ev=>{
  if(battle||insideBuilding||!$('modal').classList.contains('hidden')||!$('create').classList.contains('hidden'))return;
  const p=pointToTile(ev);
- const tappedBuilding=region===0?buildings.find(b=>Math.abs(p.x-b.x)<=1&&Math.abs(p.y-b.y)<=1):null;
+ const rect=canvas.getBoundingClientRect(),px=(ev.clientX-rect.left)*canvas.width/rect.width,py=(ev.clientY-rect.top)*canvas.height/rect.height;
+ const scale=Math.max(canvas.width/640,canvas.height/430)*.78,ox=(canvas.width-640*scale)/2,oy=(canvas.height-430*scale)/2,hp=iso(hero.x,hero.y);
+ const tappedBuilding=region===0?buildings.find(b=>{const q=iso(b.x,b.y),sx=ox+scale*(q.x+320-hp.x),sy=oy+scale*(q.y+215-hp.y);return Math.abs(px-sx)<=42*scale&&py>=sy-88*scale&&py<=sy+12*scale;}):null;
  if(tappedBuilding){
   selectedBuilding=tappedBuilding;
   const distance=Math.abs(hero.x-tappedBuilding.x)+Math.abs(hero.y-tappedBuilding.y);
