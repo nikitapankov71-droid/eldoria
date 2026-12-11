@@ -188,6 +188,7 @@ function drawInteriorScene(){
  drawPolyPerson({x:320,y:300},'hero',hero.cls==='Маг'?'#655bb0':hero.cls==='Следопыт'?'#477e50':'#98744e',animClock);ctx.restore();
 }
 function draw(){
+if(insideBuilding){animClock+=0.12;drawInteriorScene();return;}
 animClock+=0.12;
 ctx.clearRect(0,0,canvas.width,canvas.height);
 const scale=Math.max(canvas.width/640,canvas.height/430)*0.78;
