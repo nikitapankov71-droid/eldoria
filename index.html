@@ -10,8 +10,15 @@
 button,select,input{font:inherit;color:inherit;background:#344953;border:1px solid #60747b;border-radius:8px;padding:9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button:active{transform:translateY(1px)}.panel{background:linear-gradient(145deg,#202f38,#17232b);border:1px solid var(--line);border-radius:12px;padding:11px}.h{font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:7px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#101a20;padding:7px;border-radius:7px}.stat small{display:block;color:var(--muted)}.bar{height:7px;background:#3d494d;border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--green)}.slots{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slot{background:#101b22;border:1px solid #3e535c;border-radius:7px;padding:6px;font-size:12px;min-height:42px;cursor:pointer}.slot b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:6px}.log{max-height:180px;overflow:auto;background:#101a20;padding:8px;border-radius:7px;font-size:12px;line-height:1.55}.modal{position:fixed;inset:0;background:#05090de8;z-index:20;display:grid;place-items:center;padding:12px}.hidden{display:none!important}.dialog{width:min(650px,100%);max-height:calc(100dvh - 24px - var(--safe-bottom));overflow:auto;background:#1b2931;border:1px solid #71868a;border-radius:13px;padding:15px;box-shadow:0 16px 55px #000a}.dialog h2{color:var(--gold);margin:0 0 8px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row label{width:105px;color:var(--muted)}.row input,.row select{flex:1;min-width:0}.wide{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{background:#111c23;border:1px solid #40565f;border-radius:8px;padding:8px;margin:5px 0}.common{color:#d2d7d2}.uncommon{color:#78cb8b}.rare{color:#77b7f1}.epic{color:#c28cf0}.legendary{color:#f0c56c}.battlegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:10px 0}.cell{aspect-ratio:1/1;padding:0;border-radius:4px;background:#526d4d;border:1px solid #78906c;display:grid;place-items:center;font-size:clamp(12px,3vw,22px);position:relative}.cell.block{background:#555b4d}.cell.hero{background:#355d85;border-color:#a7d2f3}.cell.foe{background:#87463f;border-color:#e7a19a}.cell.selected{outline:3px solid var(--gold)}.battlehud{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sub,small{color:var(--muted)}
 @media(min-width:800px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,90vw);border:1px solid #53615b;border-bottom:0;border-radius:16px 16px 0 0}.move-pad{left:max(20px,calc((100vw - 760px)/2))}}
 @media(max-height:520px){.building-action{bottom:calc(112px + var(--safe-bottom))}.bottom-nav{padding-top:4px;padding-bottom:calc(4px + var(--safe-bottom))}.nav-btn{min-height:47px}.move-pad{bottom:calc(65px + var(--safe-bottom))}.interact-hint{bottom:calc(120px + var(--safe-bottom))}.scenehead{top:5px}.top-hud{top:5px}}
-</style><style>.creator-section{margin:12px 0 4px;padding-top:9px;border-top:1px solid #53675c;color:#e5c783;font-size:11px;font-weight:900;letter-spacing:1px}#creatorPreview{display:flex;align-items:center;justify-content:center;min-height:84px;margin:6px 0;background:radial-gradient(ellipse,#526b4c,#1b2926);border:1px solid #64735d;border-radius:10px;font-size:12px;color:#e6dfc9}.dialog:has(#gender){max-height:calc(100dvh - 14px);padding:12px}.dialog:has(#gender) .row{margin:5px 0}.dialog:has(#gender) .row label{width:105px;font-size:12px}.dialog:has(#gender) .row select{padding:7px;min-height:34px}</style></head><body><div class="app">
-<div class="top"><div><div class="logo">ELDORIA</div><div class="sub">Фэнтезийная RPG · версия 0.5 · мир и создание героя</div></div><div class="actions"><button id="save">Сохранить</button><button id="new">Новая игра</button></div></div>
+</style><style>
+.creator-dialog{width:min(650px,100%);max-height:calc(100dvh - 16px - var(--safe-bottom));overflow-y:auto;overscroll-behavior:contain;padding:14px}
+.creator-section{display:flex;flex-direction:column;gap:3px;margin:12px 0 7px;padding:10px;border:1px solid #71806a;border-radius:9px;background:#25372f;color:#f0d99f}
+.creator-section b{font-size:12px;letter-spacing:.7px}.creator-section span{font-size:11px;color:#c1cdbb}
+#creatorPortrait{display:block;width:100%;height:112px;object-fit:contain;margin:5px 0 10px;border:1px solid #536a56;border-radius:9px;background:radial-gradient(ellipse,#49644a,#172421)}
+.creator-dialog .row{margin:6px 0;min-height:37px}.creator-dialog .row label{width:112px;flex:0 0 112px;font-size:12px}.creator-dialog .row select{flex:1;min-width:0;min-height:34px;padding:6px}
+@media(max-height:700px){.creator-dialog{max-height:calc(100dvh - 8px);padding:10px}.creator-dialog .row{margin:4px 0;min-height:32px}.creator-dialog .row select{min-height:30px}}
+</style></head><body><div class="app">
+<div class="top"><div><div class="logo">ELDORIA</div><div class="sub">Фэнтезийная RPG · версия 0.5.1 · редактор героя и улучшенная графика</div></div><div class="actions"><button id="save">Сохранить</button><button id="new">Новая игра</button></div></div>
 <div class="layout"><main class="panel scene"><div class="scenehead"><b id="regionTitle">Зелёные окраины</b><div class="sub" id="locationLine">Лесная тропа · день 1</div></div><canvas id="world" width="640" height="430"></canvas>
 <div class="top-hud"><div class="hud-chip"><strong id="hudHero">Эйран · Ур. 1</strong><div class="hud-line"><i id="hudHp" style="width:100%"></i></div><div class="hud-line hud-xp"><i id="hudXp" style="width:0%"></i></div></div><div class="hud-chip"><span>Монеты: </span><strong id="hudGold">25</strong></div></div>
 <div class="minimap-wrap"><div class="minimap-title">КАРТА · ВРАГИ</div><canvas id="minimap" width="144" height="112"></canvas><div class="map-legend"><span>● Ты</span><span>● Враг</span></div></div>
@@ -29,7 +36,7 @@ button,select,input{font:inherit;color:inherit;background:#344953;border:1px sol
 <button class="nav-btn" id="navNpc"><span class="ico">👥</span><span>NPC рядом</span><span class="count" id="npcCount">0 рядом</span></button>
 <button class="nav-btn" id="navMap"><span class="ico">🗺️</span><span>Карта</span></button><button class="nav-btn" id="navDungeon" onclick="v04DungeonOpen()"><span class="ico">⛏️</span><span>Подземелье</span></button>
 </nav></div>
-<div class="modal" id="create"><div class="dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><div class="creator-section">ВНЕШНОСТЬ ГЕРОЯ</div>
+<div class="modal" id="create"><div class="dialog creator-dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><div class="creator-section"><b>ШАГ 2 · ВНЕШНОСТЬ ГЕРОЯ</b><span>Настрой внешность — изменения видны в портрете ниже.</span></div><canvas id="creatorPortrait" width="160" height="120" aria-label="Предпросмотр внешности"></canvas>
 <div class="row"><label>Пол</label><select id="gender"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
 <div class="row"><label>Цвет кожи</label><select id="skin"><option value="#f0c9a5">Светлый</option><option value="#d7ad87" selected>Персиковый</option><option value="#b9825d">Смуглый</option><option value="#86563f">Тёмный</option><option value="#e2b9a0">Розоватый</option></select></div>
 <div class="row"><label>Цвет глаз</label><select id="eyes"><option value="#5b9bca">Голубой</option><option value="#4b8a54">Зелёный</option><option value="#8b6943">Карий</option><option value="#8c9ca5">Серый</option><option value="#b5a34d">Янтарный</option><option value="#6d55a5">Фиолетовый</option></select></div>
@@ -52,9 +59,11 @@ function drawPolyPerson(q,kind,color,phase){
  const bob=Math.sin(phase)*1.6,step=Math.sin(phase)*3.2;
  const poly=(pts,fill,stroke='#171b1b')=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=.8;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke()};
  ctx.save();ctx.translate(q.x,q.y+bob);
+ const appearance=kind==='hero'?(hero.appearance||{}):{};
+ if(kind==='hero'){const width=appearance.build==='slim'?.91:appearance.build==='strong'?1.08:appearance.build==='heavy'?1.16:1;ctx.scale(width*(appearance.gender==='female'?.97:1),appearance.build==='heavy'?.97:1);}
  ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,7,13,5,0,0,Math.PI*2);ctx.fill();
  const monster=kind==='monster',npc=kind==='npc';
- const skin=monster?'#a95b49':npc?'#c99d78':'#d7ad87';
+ const skin=monster?'#a95b49':npc?'#c99d78':(appearance.skin||'#d7ad87');
  const cloth=monster?'#713d36':npc?'#496d75':color;
  const metal=kind==='hero'?'#9aaab0':npc?'#8c8d79':'#827d73';
  // Boots, articulated legs and layered greaves
@@ -81,9 +90,9 @@ function drawPolyPerson(q,kind,color,phase){
  poly([[-15,-20],[-12,-21],[-10,-17],[-13,-15],[-17,-17]],skin);
  poly([[15,-20],[12,-21],[10,-17],[13,-15],[17,-17]],skin);
  // Neck and faceted head
- poly([[-3,-41],[-3,-45],[3,-45],[3,-40]],'#b98d6a');
+ poly([[-3,-41],[-3,-45],[3,-45],[3,-40]],skin);
  poly([[-6,-49],[-4,-55],[1,-57],[6,-53],[7,-46],[3,-41],[-4,-42],[-7,-46]],skin);
- poly([[-7,-51],[-5,-57],[1,-59],[7,-55],[8,-50],[3,-52],[-2,-53]],monster?'#65332f':npc?'#584435':'#493a32');
+ poly([[-7,-51],[-5,-57],[1,-59],[7,-55],[8,-50],[3,-52],[-2,-53]],monster?'#65332f':npc?'#584435':(appearance.hairColor||'#493a32'));
  poly([[-6,-49],[-3,-53],[0,-52],[-1,-44],[-5,-45]],'#ffffff18','#ffffff18');
  poly([[1,-53],[5,-53],[6,-47],[2,-44]],'#00000012','#00000012');
  if(monster){
@@ -91,9 +100,26 @@ function drawPolyPerson(q,kind,color,phase){
   poly([[-4,-49],[-1,-48],[-3,-46]],'#f05d50','#f05d50');poly([[2,-48],[5,-49],[4,-46]],'#f05d50','#f05d50');
   poly([[-3,-43],[0,-41],[4,-43],[1,-40]],'#e7d5c4');
  }else{
-  poly([[-4,-49],[-2,-50],[-1,-48],[-3,-47]],'#f3e5b7','#f3e5b7');
-  poly([[2,-50],[4,-49],[3,-47],[1,-48]],'#f3e5b7','#f3e5b7');
+  poly([[-4,-49],[-2,-50],[-1,-48],[-3,-47]],appearance.eyes||'#f3e5b7',appearance.eyes||'#f3e5b7');
+  poly([[2,-50],[4,-49],[3,-47],[1,-48]],appearance.eyes||'#f3e5b7',appearance.eyes||'#f3e5b7');
   poly([[-2,-43],[1,-42],[3,-43]],'#754c42','#754c42');
+ }
+
+ // Custom hairstyle extensions are layered into the original faceted head,
+ // leaving the face planes, eyes, armor and equipment intact.
+ if(kind==='hero'&&appearance.hair){const hc=appearance.hairColor||'#493a32';
+  if(appearance.hair==='long'){
+   poly([[-7,-51],[-10,-49],[-10,-36],[-7,-32],[-5,-45]],hc);
+   poly([[6,-51],[9,-49],[10,-36],[7,-32],[6,-45]],hc);
+  }else if(appearance.hair==='ponytail'){
+   poly([[6,-54],[10,-53],[13,-48],[12,-44],[8,-47]],hc);
+   poly([[10,-47],[14,-45],[15,-38],[12,-35],[10,-41]],hc);
+  }else if(appearance.hair==='braid'){
+   poly([[-7,-50],[-10,-47],[-9,-40],[-6,-38],[-5,-45]],hc);
+   poly([[-9,-40],[-7,-38],[-8,-34],[-11,-35]],hc);
+  }else if(appearance.hair==='shaved'){
+   poly([[-6,-55],[-3,-57],[3,-57],[6,-54],[3,-53],[-3,-53]],'#6b6259');
+  }
  }
  // Chest details: collar, straps, studs and insignia
  poly([[-5,-38],[0,-34],[5,-38],[3,-33],[0,-31],[-3,-33]],'#c8ad78');
@@ -259,7 +285,7 @@ $('regions').onclick=()=>show(`<h2>Карта регионов</h2>${regions.map
 $('town').onclick=()=>show(`<h2>Деревня Тихолесье</h2><p class="sub">Небольшое поселение на границе леса. Здесь можно пополнить припасы и снаряжение.</p><div class="item"><b>Торговец Мирон</b><p>Лечебное зелье — 15 монет</p><button onclick="buyPotion()">Купить зелье</button></div><div class="item"><b>Кузнец Бран</b><p>Кольчуга — 70 · Железный шлем — 35 · Стальной меч — 85</p><div class="actions"><button onclick="buyItem('Кольчуга')">Кольчуга</button><button onclick="buyItem('Железный шлем')">Шлем</button><button onclick="buyItem('Стальной меч')">Стальной меч</button></div></div><div class="item"><b>Таверна</b><p>Ночлег — 10 монет. Восстанавливает здоровье и части тела.</p><button onclick="inn()">Отдохнуть за 10</button></div>`);window.buyPotion=()=>{if(hero.coins<15){log('Не хватает монет.');return}hero.coins-=15;hero.inventory.push('Лечебное зелье');log('Куплено лечебное зелье.');$('gold').textContent=hero.coins};window.buyItem=n=>{let i=item(n);if(hero.coins<i.price){log('Не хватает монет.');return}hero.coins-=i.price;hero.inventory.push(n);log('Куплено: '+n+'.');$('gold').textContent=hero.coins};window.inn=()=>{if(hero.coins<10){log('Не хватает монет на ночлег.');return}hero.coins-=10;hero.day++;hero.hp=stats().max;parts.forEach(p=>hero.parts[p]=100);log('Ночлег в таверне: здоровье полностью восстановлено.');close();update()};
 $('navQuests').onclick=()=>$('quest').click();$('quest').onclick=()=>show(`<h2>Задания</h2><div class="item"><b>Волки у старого тракта</b><p>Трактирщик просит разобраться с хищниками. Победи любого противника, чтобы выполнить поручение.</p>${questState.done?'<b class="uncommon">Выполнено</b>':questState.accepted?'<b>Выполняется</b>':'<button onclick="acceptQuest()">Взять задание</button>'}</div>`);window.acceptQuest=()=>{questState.accepted=true;log('Взято задание: «Волки у старого тракта».');show('<h2>Задание принято</h2><p>Победи противника в любом регионе.</p>')};
 $('begin').onclick=()=>{hero=freshHero();hero.name=$('name').value.trim()||'Странник';hero.race=$('race').value;hero.cls=$('class').value;if(hero.race==='Дварф'){hero.maxHp=115;hero.hp=115}else if(hero.race==='Орк'){hero.maxHp=110;hero.hp=110}else if(hero.race==='Эльф'){hero.maxHp=92;hero.hp=92}else if(hero.race==='Ящеролюд'){hero.maxHp=108;hero.hp=108}if(hero.cls==='Маг')hero.inventory.push('Дубовый посох');if(hero.cls==='Следопыт')hero.inventory.push('Охотничий лук');$('create').classList.add('hidden');log(hero.name+' начинает своё путешествие.');update()};
-$('save').onclick=()=>{localStorage.setItem('eldoria031',JSON.stringify({hero,region,questState,roamingEnemies,log:$('log').innerHTML}));log('Сохранение записано в память браузера.')};$('new').onclick=()=>{if(confirm('Начать новую игру? Сохранение будет удалено.')){localStorage.removeItem('eldoria02');localStorage.removeItem('eldoria03');location.reload()}};let saved=localStorage.getItem('eldoria031')||localStorage.getItem('eldoria03')||localStorage.getItem('eldoria02');if(saved){try{let s=JSON.parse(saved);hero=s.hero;region=s.region||0;questState=s.questState||questState;if(s.roamingEnemies)roamingEnemies.splice(0,roamingEnemies.length,...s.roamingEnemies);if(s.log)$('log').innerHTML=s.log;$('create').classList.add('hidden')}catch(e){}}resizeWorld();update();
+$('save').onclick=()=>{localStorage.setItem('eldoria031',JSON.stringify({hero,region,questState,roamingEnemies,log:$('log').innerHTML}));log('Сохранение записано в память браузера.')};$('new').onclick=()=>{if(confirm('Начать новую игру? Сохранение будет удалено.')){['eldoria02','eldoria03','eldoria031','eldoria04','eldoria05'].forEach(k=>localStorage.removeItem(k));location.reload()}};let saved=localStorage.getItem('eldoria031')||localStorage.getItem('eldoria03')||localStorage.getItem('eldoria02');if(saved){try{let s=JSON.parse(saved);hero=s.hero;region=s.region||0;questState=s.questState||questState;if(s.roamingEnemies)roamingEnemies.splice(0,roamingEnemies.length,...s.roamingEnemies);if(s.log)$('log').innerHTML=s.log;$('create').classList.add('hidden')}catch(e){}}resizeWorld();update();
 </script>
 <!-- ELDORIA_V04_LIVING_WORLD -->
 <style>
@@ -539,42 +565,36 @@ window.move=(dx,dy)=>{stopWalk();oldMove(dx,dy);};
 window.v04DungeonOpen=window.v04DungeonOpen||(()=>alert('Подземелье загружается. Обнови страницу.'));
 })();
 </script>
-<style>.v05-swatch{height:22px;border:1px solid #ffffff55;border-radius:6px}</style>
+
 <script>
 (()=>{'use strict';
-const oldPerson=drawPolyPerson;
-function defaultAppearance(){return{gender:'male',skin:'#d7ad87',eyes:'#5b9bca',hair:'short',hairColor:'#3b2b25',build:'average'};}
-function appearance(){hero.appearance=Object.assign(defaultAppearance(),hero.appearance||{});return hero.appearance;}
-drawPolyPerson=function(q,kind,color,phase){
- const a=kind==='hero'?appearance():null;if(!a){oldPerson(q,kind,color,phase);return;}
- const baseX=a.build==='slim'?.88:a.build==='strong'?1.09:a.build==='heavy'?1.18:1;const sx=baseX*(a.gender==='female'?.95:1.02),sy=a.build==='heavy'?.96:a.build==='slim'?1.04:1;
- ctx.save();ctx.translate(q.x,q.y);ctx.scale(sx,sy);ctx.translate(-q.x,-q.y);oldPerson(q,kind,color,phase);ctx.restore();
- ctx.save();ctx.translate(q.x,q.y+Math.sin(phase)*1.6);
- const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.strokeStyle='#30251f';ctx.lineWidth=.65;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
- poly([[-6,-50],[-4,-55],[1,-57],[6,-53],[7,-46],[3,-41],[-4,-42],[-7,-46]],a.skin);
- poly([[-5,-48],[-2,-45],[-4,-43],[-6,-46]],'#ffffff22');poly([[1,-50],[5,-51],[6,-46],[2,-44]],'#00000012');
- ctx.fillStyle=a.eyes;ctx.beginPath();ctx.ellipse(-3,-48,1.35,1.05,0,0,Math.PI*2);ctx.ellipse(3,-48,1.35,1.05,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#17191a';ctx.beginPath();ctx.arc(-3,-48,.55,0,Math.PI*2);ctx.arc(3,-48,.55,0,Math.PI*2);ctx.fill();
- const hc=a.hairColor;
- if(a.hair!=='shaved'){poly([[-7,-51],[-6,-56],[-2,-59],[3,-58],[7,-54],[8,-50],[4,-52],[1,-54],[-3,-53]],hc);
- if(a.hair==='long'){poly([[-7,-51],[-9,-49],[-9,-35],[-6,-32],[-5,-46]],hc);poly([[6,-51],[9,-48],[10,-35],[7,-32],[6,-45]],hc);}
- if(a.hair==='ponytail'){poly([[6,-54],[11,-52],[13,-44],[10,-42],[8,-49]],hc);poly([[7,-49],[12,-47],[14,-39],[11,-36],[8,-43]],hc);}
- if(a.hair==='braid'){poly([[-7,-49],[-10,-44],[-9,-38],[-6,-36],[-5,-44]],hc);poly([[-9,-39],[-7,-37],[-8,-33],[-10,-34]],hc);}
- if(a.gender==='female'&&a.hair==='short')poly([[-7,-52],[-5,-58],[1,-60],[7,-55],[8,-50],[4,-53],[0,-55],[-4,-53]],hc);
- }else poly([[-6,-55],[-3,-58],[3,-58],[6,-54],[3,-53],[-3,-53]],hc);
- if(a.build==='strong'||a.build==='heavy'){poly([[-10,-35],[-15,-33],[-15,-28],[-9,-26],[-7,-31]],'#8f9da0');poly([[10,-35],[15,-33],[15,-28],[9,-26],[7,-31]],'#657b80');}
- ctx.restore();
-};
-const creator=$('create').querySelector('.dialog'),preview=document.createElement('div');preview.id='creatorPreview';preview.textContent='Настройки внешности героя';creator.insertBefore(preview,$('begin'));
-function previewText(){preview.innerHTML='<span style="font-size:30px;margin-right:12px">🧝</span><span>Настройки внешности · '+($('gender').value==='female'?'♀':'♂')+'<br><small>Параметры применятся к модели героя</small></span>';}
-['gender','skin','eyes','hair','hairColor','build'].forEach(id=>$(id).addEventListener('change',previewText));
-const originalBegin=$('begin').onclick;$('begin').onclick=()=>{originalBegin();hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};update();};
-const originalUpdate=update;update=function(){appearance();originalUpdate();};
-$('save').addEventListener('click',()=>{try{const raw=localStorage.getItem('eldoria04');if(raw){const data=JSON.parse(raw);data.hero=hero;data.version='0.5';localStorage.setItem('eldoria04',JSON.stringify(data));}}catch(e){}});
-function terrainDetails(){const scale=Math.max(canvas.width/640,canvas.height/430)*.78;ctx.save();ctx.translate((canvas.width-640*scale)/2,(canvas.height-430*scale)/2);ctx.scale(scale,scale);const hp=iso(hero.x,hero.y);ctx.translate(320-hp.x,215-hp.y);
-for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){const p=iso(x,y),seed=(x*31+y*67+region*17)%37;if(seed===4||seed===17){ctx.strokeStyle=region===3?'#d9e0dc66':'#d7c58b77';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(p.x-8,p.y+10);ctx.lineTo(p.x-2,p.y+7);ctx.lineTo(p.x+4,p.y+11);ctx.stroke();}if(seed===9){ctx.fillStyle='#e3d18a';ctx.beginPath();ctx.arc(p.x+9,p.y+8,1.7,0,Math.PI*2);ctx.arc(p.x+12,p.y+6,1.5,0,Math.PI*2);ctx.arc(p.x+7,p.y+5,1.5,0,Math.PI*2);ctx.fill();}}
-ctx.restore();}
-const oldDraw=draw;draw=function(){oldDraw();if(!insideBuilding)terrainDetails();};
-appearance();previewText();
+const $=id=>document.getElementById(id);
+function paintPortrait(){
+ const c=$('creatorPortrait');if(!c)return;const x=c.getContext('2d');const skin=$('skin').value,eyes=$('eyes').value,hair=$('hairColor').value,gender=$('gender').value,style=$('hair').value;
+ x.clearRect(0,0,c.width,c.height);
+ x.fillStyle='#182a26';x.fillRect(0,0,c.width,c.height);
+ x.fillStyle='#293e32';x.beginPath();x.ellipse(80,111,42,18,0,0,Math.PI*2);x.fill();
+ // shoulders and neck
+ x.fillStyle=gender==='female'?'#9a7350':'#806044';x.beginPath();x.moveTo(46,111);x.lineTo(53,88);x.lineTo(68,79);x.lineTo(92,79);x.lineTo(107,88);x.lineTo(114,111);x.closePath();x.fill();
+ x.fillStyle=skin;x.fillRect(73,72,14,18);
+ x.beginPath();x.moveTo(59,29);x.lineTo(67,17);x.lineTo(91,17);x.lineTo(102,31);x.lineTo(99,66);x.lineTo(88,81);x.lineTo(70,81);x.lineTo(60,66);x.closePath();x.fill();
+ x.fillStyle='#ffffff18';x.beginPath();x.moveTo(61,32);x.lineTo(72,20);x.lineTo(77,58);x.lineTo(68,71);x.closePath();x.fill();
+ x.fillStyle=eyes;x.beginPath();x.ellipse(70,48,4,2.7,0,0,Math.PI*2);x.ellipse(90,48,4,2.7,0,0,Math.PI*2);x.fill();
+ x.fillStyle='#15191a';x.beginPath();x.arc(70,48,1.3,0,Math.PI*2);x.arc(90,48,1.3,0,Math.PI*2);x.fill();
+ x.strokeStyle='#70483d';x.lineWidth=2;x.beginPath();x.moveTo(77,66);x.quadraticCurveTo(80,69,84,66);x.stroke();
+ x.fillStyle=hair;
+ if(style==='shaved'){x.beginPath();x.ellipse(80,27,22,10,0,Math.PI,Math.PI*2);x.fill();}
+ else{x.beginPath();x.moveTo(58,39);x.lineTo(59,25);x.lineTo(69,13);x.lineTo(89,13);x.lineTo(101,25);x.lineTo(102,39);x.lineTo(92,31);x.lineTo(79,29);x.lineTo(67,33);x.closePath();x.fill();
+ if(style==='long'){x.fillRect(57,33,7,48);x.fillRect(96,33,7,48);}
+ if(style==='ponytail'){x.beginPath();x.moveTo(98,24);x.lineTo(111,38);x.lineTo(109,64);x.lineTo(103,59);x.lineTo(103,40);x.fill();}
+ if(style==='braid'){x.fillRect(57,32,7,38);for(let j=0;j<4;j++){x.beginPath();x.arc(61,47+j*6,4,0,Math.PI*2);x.fill();}}
+ }
+ x.fillStyle='#ead6ac';x.font='10px sans-serif';x.textAlign='center';x.fillText(gender==='female'?'ПЕРСОНАЖ · ЖЕНСКИЙ':'ПЕРСОНАЖ · МУЖСКОЙ',80,108);
+}
+['gender','skin','eyes','hair','hairColor','build'].forEach(id=>$(id).addEventListener('change',paintPortrait));
+const begin=$('begin');
+begin.addEventListener('click',()=>{if(typeof hero!=='undefined'){hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};if(typeof update==='function')update();}},{capture:true});
+$('new').addEventListener('click',()=>{['eldoria02','eldoria03','eldoria031','eldoria04','eldoria05'].forEach(k=>localStorage.removeItem(k));});
+paintPortrait();
 })();
 </script></body></html>
