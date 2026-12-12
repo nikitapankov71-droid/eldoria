@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Eldoria — версия 0.6</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Eldoria — версия 0.7</title>
 <style>
 :root{--bg:#101820;--panel:#1b2931;--panel2:#263943;--line:#455b63;--gold:#e1bd70;--muted:#a3b2b4;--green:#77c58a;--red:#df7770;--blue:#79a9dc;--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eee9dc;font:14px system-ui,sans-serif;overscroll-behavior:none}body{touch-action:pan-x pan-y}.app{width:100%;height:100dvh;margin:0;padding:0;position:relative;overflow:hidden}.top,.side,.footer,.controls{display:none!important}.layout{display:block;width:100%;height:100%}.scene{position:absolute;inset:0;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#263b2d}.scenehead{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:10px;background:#101a20df;border:1px solid #6c7965;border-radius:10px;padding:8px 11px;box-shadow:0 3px 14px #0007;max-width:70vw}.scenehead b{color:var(--gold);font-size:13px}.scenehead .sub{font-size:11px}canvas{display:block;width:100%;height:100%;image-rendering:auto;touch-action:manipulation;background:#263b2d}
@@ -10,6 +10,7 @@
 button,select,input{font:inherit;color:inherit;background:#344953;border:1px solid #60747b;border-radius:8px;padding:9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button:active{transform:translateY(1px)}.panel{background:linear-gradient(145deg,#202f38,#17232b);border:1px solid var(--line);border-radius:12px;padding:11px}.h{font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:7px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#101a20;padding:7px;border-radius:7px}.stat small{display:block;color:var(--muted)}.bar{height:7px;background:#3d494d;border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--green)}.slots{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slot{background:#101b22;border:1px solid #3e535c;border-radius:7px;padding:6px;font-size:12px;min-height:42px;cursor:pointer}.slot b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:6px}.log{max-height:180px;overflow:auto;background:#101a20;padding:8px;border-radius:7px;font-size:12px;line-height:1.55}.modal{position:fixed;inset:0;background:#05090de8;z-index:20;display:grid;place-items:center;padding:12px}.hidden{display:none!important}.dialog{width:min(650px,100%);max-height:calc(100dvh - 24px - var(--safe-bottom));overflow:auto;background:#1b2931;border:1px solid #71868a;border-radius:13px;padding:15px;box-shadow:0 16px 55px #000a}.dialog h2{color:var(--gold);margin:0 0 8px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row label{width:105px;color:var(--muted)}.row input,.row select{flex:1;min-width:0}.wide{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{background:#111c23;border:1px solid #40565f;border-radius:8px;padding:8px;margin:5px 0}.common{color:#d2d7d2}.uncommon{color:#78cb8b}.rare{color:#77b7f1}.epic{color:#c28cf0}.legendary{color:#f0c56c}.battlegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:10px 0}.cell{aspect-ratio:1/1;padding:0;border-radius:4px;background:#526d4d;border:1px solid #78906c;display:grid;place-items:center;font-size:clamp(12px,3vw,22px);position:relative}.cell.block{background:#555b4d}.cell.hero{background:#355d85;border-color:#a7d2f3}.cell.foe{background:#87463f;border-color:#e7a19a}.cell.selected{outline:3px solid var(--gold)}.battlehud{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sub,small{color:var(--muted)}
 @media(min-width:800px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,90vw);border:1px solid #53615b;border-bottom:0;border-radius:16px 16px 0 0}.move-pad{left:max(20px,calc((100vw - 760px)/2))}}
 @media(max-height:520px){.building-action{bottom:calc(112px + var(--safe-bottom))}.bottom-nav{padding-top:4px;padding-bottom:calc(4px + var(--safe-bottom))}.nav-btn{min-height:47px}.move-pad{bottom:calc(65px + var(--safe-bottom))}.interact-hint{bottom:calc(120px + var(--safe-bottom))}.scenehead{top:5px}.top-hud{top:5px}}
+#character3d{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}.scene{isolation:isolate}.scenehead,.top-hud,.move-pad,.bottom-nav,.interact-hint,.building-action{z-index:5}
 </style><style>
 .creator-dialog{width:min(650px,100%);max-height:calc(100dvh - 16px - var(--safe-bottom));overflow-y:auto;overscroll-behavior:contain;padding:14px}
 .creator-section{display:flex;flex-direction:column;gap:3px;margin:12px 0 7px;padding:10px;border:1px solid #71806a;border-radius:9px;background:#25372f;color:#f0d99f}
@@ -55,206 +56,8 @@ function freshHero(){return{name:'Эйран',race:'Человек',cls:'Вои�
 const buildings=[{id:'inn',name:'Таверна «Золотой олень»',type:'inn',x:10,y:8,desc:'Тёплый зал, стойка трактирщика и несколько столов.'},{id:'smithy',name:'Кузница Брана',type:'smithy',x:15,y:7,desc:'Кузница с горном, наковальней и оружейными стойками.'},{id:'herbalist',name:'Дом травницы Эллиры',type:'herbalist',x:7,y:13,desc:'Тихий домик с полками трав и алхимическим столом.'}];let selectedBuilding=null,insideBuilding=null,outsidePosition=null;
 hero=freshHero();function log(t){$('log').innerHTML+=' <br>› '+t;$('log').scrollTop=$('log').scrollHeight}function item(name){return itemDB.find(i=>i.name===name)||{atk:0,def:0,hp:0,price:0,rarity:'common'}}function stats(){let atk=5,def=0,hp=0;Object.values(hero.gear).forEach(n=>{let i=item(n);atk+=i.atk||0;def+=i.def||0;hp+=i.hp||0});return{atk,def,max:hero.maxHp+hp}}
 function iso(x,y){return{x:320+(x-y)*29,y:105+(x+y)*15}}function diamond(p,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+29,p.y+15);ctx.lineTo(p.x,p.y+30);ctx.lineTo(p.x-29,p.y+15);ctx.closePath();ctx.fill();ctx.strokeStyle='#253b30';ctx.stroke()}
-function drawPolyPerson(q,kind,color,phase){
- // Eldoria 0.6: high-detail, anti-aliased low-poly character renderer.
- const monster=kind==='monster',npc=kind==='npc',appearance=kind==='hero'?(hero.appearance||{}):{};
- const bob=Math.sin(phase)*1.15,walk=Math.sin(phase*1.7),stride=Math.sin(phase*1.7)*2.1;
- const skin=monster?'#a95b49':npc?(appearance.skin||'#c99d78'):(appearance.skin||'#d7ad87');
- const skinLight=monster?'#d18a70':'#f0c7a2',skinShade=monster?'#673e39':'#986c59';
- const hair=monster?'#392c2b':npc?(appearance.hairColor||'#584435'):(appearance.hairColor||'#493a32');
- const cloth=monster?'#713d36':npc?(color||'#496d75'):(color||'#98744e');
- const metal=monster?'#75645c':npc?'#8c8d79':'#9aaab0';
- const dark=monster?'#382a29':'#242a2b';
- const width=kind==='hero'?(appearance.build==='slim'?.92:appearance.build==='strong'?1.09:appearance.build==='heavy'?1.17:1)*(appearance.gender==='female'?.97:1):npc?1.06:1.13;
- const height=kind==='hero'&&appearance.build==='heavy'?.98:npc?1.02:1.08;
- ctx.save();ctx.translate(q.x,q.y+bob);ctx.scale(width*1.42,height*1.42);
- ctx.imageSmoothingEnabled=true;
- const poly=(pts,fill,stroke='rgba(20,23,22,.58)',lw=.48)=>{
-  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
-  if(typeof fill==='string'){ctx.fillStyle=fill;}else{ctx.fillStyle=fill;}
-  ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(.28,lw*.72);ctx.stroke();}
- };
- const ellipse=(x,y,rx,ry,fill,stroke=null)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.55;ctx.stroke();}};
- const line=(pts,stroke,lw=1)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();};
- const metalGrad=(a='#d0d6d3',b='#77868a',c='#39474c')=>{const g=ctx.createLinearGradient(-14,-40,15,-18);g.addColorStop(0,a);g.addColorStop(.48,b);g.addColorStop(1,c);return g;};
- const clothGrad=()=>{const g=ctx.createLinearGradient(-9,-38,9,-15);g.addColorStop(0,cloth);g.addColorStop(.55,cloth);g.addColorStop(1,'#202a2a');return g;};
- // Contact shadow and soft ambient halo.
- ctx.save();ctx.globalAlpha=.7;ellipse(0,7,15,4.7,'#090d0d');ctx.restore();
- const glow=ctx.createRadialGradient(0,-29,2,0,-29,28);glow.addColorStop(0,'#ffffff12');glow.addColorStop(1,'#ffffff00');ellipse(0,-29,24,34,glow);
- // Back equipment: cloak, quiver, backpack, straps.
- if(npc||kind==='hero'){
-  poly([[-7,-35],[-13,-31],[-15,-13],[-9,-8],[-4,-17],[-3,-33]],npc?'#554b3b':'#51473c');
-  poly([[7,-35],[12,-31],[14,-15],[9,-10],[5,-19],[4,-33]],npc?'#786047':'#66533e');
-  if(npc){
-   poly([[8,-39],[13,-43],[17,-40],[17,-22],[13,-19],[10,-28]],'#795b3f');
-   poly([[10,-40],[14,-41],[15,-24],[12,-23]],'#b18b5c');
-   ellipse(13,-37,1.2,1.2,'#d7bd7a');
-  }else{
-   poly([[-11,-36],[-16,-39],[-17,-28],[-12,-24]],'#66583f');
-   poly([[-15,-39],[-12,-42],[-9,-38],[-11,-35]],'#c5a56d');
-  }
- }
- // Legs with articulated joints, layered trousers and boots.
- const legA=-stride,legB=stride;
- poly([[-7,-22],[-2,-22],[-3+legA,-9],[-8+legA,-5],[-11+legA,-8]],'#403c37');
- poly([[2,-22],[7,-22],[10+legB,-8],[6+legB,-5],[3+legB,-9]],'#34383a');
- poly([[-8,-19],[-3,-20],[-4+legA,-10],[-9+legA,-8]],'#6d5845');
- poly([[3,-20],[7,-19],[9+legB,-9],[5+legB,-8]],'#6b5948');
- poly([[-10+legA,-8],[-4+legA,-10],[-2+legA,-5],[-5+legA,-2],[-13+legA,-2]],'#51473c');
- poly([[5+legB,-10],[10+legB,-8],[13+legB,-2],[5+legB,-2],[3+legB,-5]],'#46403a');
- poly([[-13+legA,-3],[-5+legA,-3],[-3+legA,1],[-13+legA,1]],'#262b2c');
- poly([[5+legB,-3],[13+legB,-3],[15+legB,1],[5+legB,1]],'#252a2b');
- line([[-11+legA,-4],[-7+legA,-5],[-4+legA,-4]],'#b19a76',.8);
- line([[6+legB,-4],[10+legB,-5],[13+legB,-4]],'#a99575',.8);
- // Shin guards and small rivets.
- poly([[-9,-15],[-4,-17],[-3+legA,-8],[-8+legA,-7]],metalGrad());
- poly([[4,-17],[9,-15],[9+legB,-7],[5+legB,-8]],metalGrad());
- poly([[-8,-15],[-5,-16],[-5+legA,-10],[-8+legA,-9]],'#d1c7ad');
- poly([[5,-16],[8,-15],[8+legB,-9],[5+legB,-10]],'#c0b9a7');
- ellipse(-6+legA,-12,0.7,.7,'#ead6a1');ellipse(7+legB,-12,.7,.7,'#ead6a1');
- // Waist, layered tunic, torso silhouette.
- poly([[-8,-24],[-11,-32],[-8,-39],[-4,-42],[4,-42],[9,-38],[11,-30],[7,-22],[0,-19]],dark);
- poly([[-9,-36],[-5,-41],[0,-39],[5,-41],[9,-36],[8,-24],[3,-19],[-5,-20],[-9,-25]],clothGrad());
- poly([[-8,-35],[-4,-40],[-1,-38],[-2,-24],[-7,-25]],'#ffffff20','#ffffff10',.3);
- poly([[1,-38],[5,-40],[8,-35],[6,-26],[2,-23]],'#00000028','#00000010',.3);
- // Fine cloth folds and seams.
- line([[-6,-35],[-4,-31],[-5,-25]],'#e4d3b055',.65);
- line([[5,-35],[3,-30],[5,-25]],'#11191a88',.8);
- line([[-2,-36],[-1,-31],[0,-27]],'#f2e4c533',.55);
- // Shoulder pauldrons, layered plates and trim.
- poly([[-8,-38],[-14,-38],[-17,-34],[-15,-28],[-9,-28],[-5,-33]],metalGrad('#d4d7d0','#8c999b','#47565a'));
- poly([[8,-38],[14,-38],[17,-34],[15,-28],[9,-28],[5,-33]],metalGrad('#c4c9c4','#78888c','#3d494e'));
- poly([[-14,-37],[-10,-39],[-7,-36],[-10,-33],[-15,-33]],'#e0d1ad');
- poly([[14,-37],[10,-39],[7,-36],[10,-33],[15,-33]],'#b4b8ac');
- line([[-15,-31],[-11,-29],[-8,-30]],'#d6c49a',.9);
- line([[15,-31],[11,-29],[8,-30]],'#c2b58f',.9);
- // Chest armor / vest plates with beveled polygon facets.
- poly([[-7,-38],[-3,-41],[0,-39],[3,-41],[8,-37],[7,-25],[0,-22],[-7,-25]],metalGrad('#c4c9c5','#77878a','#39474b'));
- poly([[-6,-36],[-2,-39],[0,-37],[-1,-27],[-5,-27]],'#d7d6c9');
- poly([[1,-37],[5,-39],[7,-35],[5,-27],[1,-26]],'#53646a');
- poly([[-5,-35],[-1,-36],[0,-32],[-4,-30]],'#9aa8a6');
- poly([[2,-35],[5,-34],[4,-30],[1,-31]],'#3b4c52');
- poly([[-6,-27],[-2,-29],[0,-26],[-2,-23],[-6,-24]],'#a4a99e');
- poly([[6,-27],[2,-29],[0,-26],[2,-23],[6,-24]],'#68777a');
- // Central insignia and chest straps.
- poly([[-2,-38],[2,-38],[3,-32],[0,-29],[-3,-32]],'#c4a66a');
- poly([[-1,-36],[1,-36],[1,-32],[0,-31],[-1,-32]],'#efe0b3');
- line([[-7,-37],[0,-30],[7,-37]],'#dfc58e',1.1);
- line([[-8,-29],[-2,-25],[5,-29]],'#332e29',1.2);
- // Belt, buckle, pouches, hanging straps.
- poly([[-8,-24],[-4,-26],[0,-24],[4,-26],[8,-24],[7,-20],[0,-18],[-7,-20]],'#554432');
- poly([[-2,-25],[2,-25],[3,-21],[-2,-21]],'#d6b66f');
- poly([[-1,-24],[1,-24],[1,-22],[-1,-22]],'#5a4731');
- poly([[-9,-24],[-12,-22],[-11,-17],[-7,-18]],'#76583b');
- poly([[8,-24],[12,-22],[11,-17],[7,-18]],'#6d5239');
- poly([[-11,-22],[-8,-23],[-7,-18],[-10,-17]],'#b08b5b');
- poly([[11,-22],[8,-23],[7,-18],[10,-17]],'#b08b5b');
- ellipse(-9,-20,1,1,'#e1c98b');ellipse(9,-20,1,1,'#e1c98b');
- // Arms: upper sleeves, elbow joints, forearms, bracers.
- poly([[-10,-36],[-15,-34],[-16,-27],[-12,-24],[-8,-29]],cloth);
- poly([[10,-36],[15,-34],[16,-27],[12,-24],[8,-29]],cloth);
- poly([[-14,-32],[-17,-28],[-15,-22],[-11,-22],[-9,-28]],skin);
- poly([[14,-32],[17,-28],[15,-22],[11,-22],[9,-28]],skin);
- poly([[-16,-28],[-13,-29],[-10,-24],[-12,-20],[-17,-22]],metalGrad());
- poly([[16,-28],[13,-29],[10,-24],[12,-20],[17,-22]],metalGrad());
- poly([[-16,-25],[-12,-26],[-10,-22],[-13,-19],[-18,-21]],'#8b806e');
- poly([[16,-25],[12,-26],[10,-22],[13,-19],[18,-21]],'#8b806e');
- // Gloves and individual finger segments.
- poly([[-17,-21],[-13,-22],[-11,-18],[-14,-15],[-19,-17]],'#403a35');
- poly([[17,-21],[13,-22],[11,-18],[14,-15],[19,-17]],'#403a35');
- for(let i=0;i<3;i++){line([[-17+i*1.7,-19],[-16+i*1.7,-16]],'#bda77e',.55);line([[17-i*1.7,-19],[16-i*1.7,-16]],'#bda77e',.55);}
- // Neck, collar and softly modelled face. Curved silhouette replaces the harsh polygon mask.
- poly([[-4,-43],[-4,-48],[4,-48],[4,-42]],skin);
- ctx.save();
- const faceGrad=ctx.createLinearGradient(-7,-55,8,-41);
- faceGrad.addColorStop(0,skinLight);faceGrad.addColorStop(.52,skin);faceGrad.addColorStop(1,skinShade);
- ctx.beginPath();ctx.moveTo(-6,-53);ctx.quadraticCurveTo(-7,-57,-2,-58);
- ctx.quadraticCurveTo(4,-59,7,-54);ctx.lineTo(7,-48);
- ctx.quadraticCurveTo(6,-43,2,-41);ctx.quadraticCurveTo(0,-40,-2,-42);
- ctx.quadraticCurveTo(-7,-44,-7,-49);ctx.closePath();
- ctx.fillStyle=faceGrad;ctx.fill();ctx.strokeStyle='#483b34';ctx.lineWidth=.42;ctx.stroke();
- // Subtle cheek planes and jaw shadow, kept translucent rather than hard-edged.
- ctx.globalAlpha=.22;poly([[-6,-49],[-3,-47],[-4,-44],[-6,-46]],skinShade,null);poly([[6,-49],[3,-47],[4,-44],[6,-46]],skinShade,null);ctx.globalAlpha=1;
- ctx.restore();
- // Brows, inset eyes, iris, catchlights and a softly shaded nose.
- poly([[-5,-51],[-2,-52],[0,-51],[-2,-50]],hair,null);
- poly([[1,-51],[4,-52],[6,-50],[3,-50]],hair,null);
- ctx.save();ctx.shadowColor='#44342e';ctx.shadowBlur=.8;
- ellipse(-2,-49,.95,.62,'#f1e8d8');ellipse(3,-49,.95,.62,'#f1e8d8');ctx.restore();
- ellipse(-2,-49,.43,.54,monster?'#f05d50':npc?(appearance.eyes||'#6e8d70'):(appearance.eyes||'#7da7bd'));
- ellipse(3,-49,.43,.54,monster?'#f05d50':npc?(appearance.eyes||'#6e8d70'):(appearance.eyes||'#7da7bd'));
- ellipse(-2,-49,.2,.4,'#172020');ellipse(3,-49,.2,.4,'#172020');
- ellipse(-2.12,-49.2,.17,.17,'#ffffff');ellipse(2.88,-49.2,.17,.17,'#ffffff');
- line([[-1,-48],[0,-45],[1,-45]],'#a87460',.55);
- line([[-2,-43],[0,-42.5],[2,-43]],'#87594d',.5);
- // Ears and small ear details.
- poly([[-7,-49],[-9,-48],[-8,-44],[-5,-45]],skin);
- poly([[7,-49],[9,-48],[8,-44],[5,-45]],skin);
- line([[-8,-47],[-7,-46]],'#875e4d',.55);line([[8,-47],[7,-46]],'#875e4d',.55);
- // Hair: rounded silhouette with layered strands and natural highlights.
- if(!monster){
-  ctx.save();
-  ctx.beginPath();ctx.moveTo(-7,-51);ctx.quadraticCurveTo(-10,-57,-4,-60);
-  ctx.quadraticCurveTo(2,-63,7,-57);ctx.quadraticCurveTo(10,-54,7,-51);
-  ctx.quadraticCurveTo(1,-55,-3,-53);ctx.closePath();
-  const hg=ctx.createLinearGradient(-5,-61,5,-50);hg.addColorStop(0,'#8b7058');hg.addColorStop(.35,hair);hg.addColorStop(1,'#211d1b');
-  ctx.fillStyle=hg;ctx.fill();ctx.strokeStyle='#332923';ctx.lineWidth=.55;ctx.stroke();
-  line([[-5,-57],[-2,-59],[2,-59]],'#ffffff35',.7);
-  if(kind==='hero'){
-   if(appearance.hair==='long'){poly([[-7,-52],[-10,-49],[-10,-34],[-7,-30],[-5,-43]],hair);poly([[6,-52],[10,-49],[10,-34],[7,-30],[5,-43]],hair);}
-   else if(appearance.hair==='ponytail'){poly([[6,-55],[10,-54],[14,-49],[13,-45],[9,-48]],hair);poly([[11,-48],[15,-46],[16,-37],[12,-34],[10,-42]],hair);}
-   else if(appearance.hair==='braid'){poly([[-7,-52],[-10,-48],[-9,-41],[-6,-39],[-5,-45]],hair);for(let i=0;i<4;i++)poly([[-10,-43+i*2],[-7,-45+i*2],[-6,-42+i*2],[-9,-40+i*2]],i%2?'#9b7955':hair);}
-   else if(appearance.hair==='shaved'){poly([[-6,-56],[-3,-58],[3,-58],[6,-55],[3,-54],[-3,-54]],'#756e65');}
-   else{poly([[-7,-55],[-4,-59],[0,-60],[4,-58],[7,-54],[3,-55],[-2,-56]],hair);}
-  }else if(npc){
-   if(color==='#8b7765'){poly([[-9,-55],[-5,-61],[4,-61],[9,-55],[7,-53],[-8,-53]],'#65513c');poly([[-10,-54],[-5,-57],[6,-57],[10,-54],[8,-52],[-9,-52]],'#ad8757');}
-   else if(color==='#4d9266'){poly([[-8,-55],[-5,-60],[2,-61],[7,-57],[6,-54],[-7,-53]],'#4e6840');poly([[-7,-57],[-2,-60],[4,-58],[1,-55]],'#b4a36a');}
-   else{poly([[-9,-55],[-5,-60],[4,-60],[9,-55],[6,-53],[-7,-53]],'#4a5660');poly([[-11,-54],[-4,-56],[7,-56],[10,-54],[8,-52],[-9,-52]],'#b48a5a');}
-  }
-  ctx.restore();
- }else{
-  poly([[-7,-53],[-4,-59],[0,-62],[5,-59],[8,-53],[4,-55],[-4,-55]],'#4a302c');
-  poly([[-5,-56],[-11,-64],[-3,-60]],'#e5d4bd');poly([[4,-56],[11,-64],[2,-60]],'#e5d4bd');
-  poly([[-3,-43],[0,-41],[4,-43],[1,-40]],'#e7d5c4');
- }
- // Profession-specific accessories and readable silhouettes.
- if(npc){
-  if(color==='#8b7765'){ // blacksmith apron, hammer
-   poly([[-6,-31],[6,-31],[7,-20],[0,-17],[-7,-20]],'#55483d');
-   line([[-5,-29],[-4,-20],[0,-19],[4,-20],[5,-29]],'#b18a57',.8);
-   poly([[13,-25],[17,-28],[20,-26],[17,-22]],'#6b6d6a');poly([[16,-29],[22,-29],[22,-26],[16,-26]],'#c1c4bd');
-  }else if(color==='#4d9266'){ // herb pouch and plant bundle
-   poly([[-12,-23],[-7,-25],[-5,-19],[-10,-17]],'#795d3f');
-   line([[13,-23],[17,-31],[19,-34]],'#82a75e',1.2);line([[16,-28],[12,-31]],'#a9bd73',1.2);line([[17,-30],[21,-32]],'#a9bd73',1.2);
-  }else{ // innkeeper apron and tankard
-   poly([[-6,-31],[6,-31],[7,-20],[0,-18],[-7,-20]],'#a17a50');
-   poly([[12,-22],[16,-24],[18,-20],[15,-17]],'#c3a36a');ellipse(15,-24,2,1,'#e0c58c');
-  }
- }else if(kind==='hero'){
-  // Weapon and shield details.
-  poly([[13,-31],[16,-38],[19,-47],[21,-46],[18,-35],[15,-29]],'#6b5338');
-  poly([[18,-47],[20,-55],[22,-47],[20,-42]],'#d8e0df');
-  poly([[11,-32],[14,-36],[16,-34],[14,-30]],'#d4b77a');
-  poly([[-13,-37],[-18,-39],[-20,-34],[-16,-30],[-12,-32]],'#826b4a');
-  poly([[-17,-37],[-15,-38],[-13,-34],[-16,-33]],'#d4bd8b');
- }else{
-  // Creature plates, spines and claws.
-  for(let i=0;i<3;i++){poly([[-7+i*6,-37],[-4+i*6,-43],[-1+i*6,-38]],'#b18b73');}
-  poly([[-14,-24],[-19,-28],[-17,-20]],'#b6a28d');poly([[14,-24],[19,-28],[17,-20]],'#b6a28d');
- }
- // Surface micro-details: rivets, edge highlights, stitch marks and armor scratches.
- for(let i=0;i<4;i++){
-  const yy=-36+i*3.1;ellipse(-8.2,yy,.48,.48,'#e7d6ae');ellipse(8.2,yy,.48,.48,'#d7c59d');
- }
- for(let i=0;i<5;i++){
-  line([[-5+i*2.4,-22],[-4.5+i*2.4,-20.5]],'#e7d1a055',.42);
- }
- line([[-13,-35],[-11,-33],[-10,-31]],'#ffffff55',.55);
- line([[13,-35],[11,-33],[10,-31]],'#ffffff55',.55);
- // Soft rim light gives the faceted silhouette separation from the scene.
- ctx.globalAlpha=.22;line([[-8,-55],[-11,-47],[-12,-36]],'#f4e3c2',1.2);line([[8,-55],[11,-47],[12,-36]],'#f4e3c2',1.2);ctx.globalAlpha=1;
- ctx.restore();
-}
+function drawPolyPerson(q,kind,color,phase){ /* Replaced by Three.js 3D renderer. */ }
+
 let animClock=0;
 function drawLowPolyBuilding(b){
  const q=iso(b.x,b.y),poly=(pts,fill,stroke='#352e27')=>{ctx.fillStyle=fill;ctx.strokeStyle=stroke;ctx.lineWidth=1.1;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
@@ -302,7 +105,7 @@ function drawInteriorScene(){
  drawPolyPerson({x:320,y:300},'hero',hero.cls==='Маг'?'#655bb0':hero.cls==='Следопыт'?'#477e50':'#98744e',animClock);ctx.restore();
 }
 function draw(){
-if(insideBuilding){animClock+=0.12;drawInteriorScene();return;}
+if(insideBuilding){animClock+=0.12;drawInteriorScene();window._eldoria3dActors=[{kind:'hero',x:320,y:300,phase:animClock,appearance:hero.appearance||{}}];return;}
 animClock+=0.12;
 ctx.clearRect(0,0,canvas.width,canvas.height);
 const scale=Math.max(canvas.width/640,canvas.height/430)*0.78;
@@ -335,6 +138,10 @@ if(region===0){buildings.forEach(drawLowPolyBuilding);}
 }
 if(region!==0)for(const foe of roamingEnemies){const q=iso(foe.x,foe.y);drawPolyPerson(q,'monster','#8d4942',animClock+foe.x);}
 const p=iso(hero.x,hero.y);drawPolyPerson(p,'hero',hero.cls==='Маг'?'#655bb0':hero.cls==='Следопыт'?'#477e50':'#98744e',animClock);
+window._eldoria3dActors=[];
+if(region===0)for(let i=0;i<npcs.length;i++){const n=npcs[i],q=iso(n.x,n.y);window._eldoria3dActors.push({kind:'npc',x:q.x+320-hp.x,y:q.y+215-hp.y,role:n.role,phase:animClock+i*.8});}
+if(region!==0)for(const foe of roamingEnemies){const q=iso(foe.x,foe.y);window._eldoria3dActors.push({kind:'monster',x:q.x+320-hp.x,y:q.y+215-hp.y,phase:animClock+foe.x});}
+const hp3=iso(hero.x,hero.y);window._eldoria3dActors.push({kind:'hero',x:hp3.x+320-hp.x,y:hp3.y+215-hp.y,phase:animClock,appearance:hero.appearance||{}});
 ctx.restore();
 // Minimap: full region overview, blue player marker, red hostile markers.
 mctx.clearRect(0,0,mini.width,mini.height);
@@ -679,4 +486,68 @@ const previousBegin=begin.onclick;begin.onclick=()=>{if(previousBegin)previousBe
 
 paintPortrait();
 })();
-</script></body></html>
+</script>
+<script type="module">
+import * as T from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const base=document.getElementById('world');
+if(base){
+ const cv=document.createElement('canvas');cv.id='character3d';base.insertAdjacentElement('afterend',cv);
+ const renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
+ const scene=new T.Scene(),camera=new T.OrthographicCamera(0,640,430,0,.1,500);camera.position.z=100;camera.lookAt(0,0,0);
+ scene.add(new T.HemisphereLight(0xe5efff,0x51402f,2));
+ const sun=new T.DirectionalLight(0xffe2bd,3);sun.position.set(-30,60,40);scene.add(sun);
+ const rim=new T.DirectionalLight(0x9bc7ed,2);rim.position.set(35,25,-30);scene.add(rim);
+ const M=(c,metal=0,rough=.65)=>new T.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
+ const steel=M('#aebdc1',.8,.28),lightSteel=M('#e0e5df',.72,.25),shadowSteel=M('#52636a',.75,.4),gold=M('#c49a50',.7,.32),leather=M('#55402e'),dark=M('#252b30'),skin=M('#c89170'),hair=M('#382920'),cloth=M('#45677a'),green=M('#526d45'),monster=M('#79483e');
+ const sphere=new T.SphereGeometry(1,24,16);
+ function ball(g,m,x,y,z,sx,sy,sz){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);gRoot.add(o);return o;}
+ function block(m,x,y,z,sx,sy,sz,r=.2){const geo=new T.BoxGeometry(sx,sy,sz,2,2,2);geo.computeVertexNormals();return ball(geo,m,x,y,z,1,1,1);}
+ function rod(m,a,b,r1,r2){const A=new T.Vector3(...a),B=new T.Vector3(...b),v=B.clone().sub(A);const o=new T.Mesh(new T.CylinderGeometry(r2,r1,v.length(),12,2),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());gRoot.add(o);return o;}
+ function make(a){
+  const root=new T.Group();scene.add(root);gRoot=root;
+  const isM=a.kind==='monster',isN=a.kind==='npc',arm=isM?monster:isN?cloth:steel,skinMat=isM?monster:skin,hairMat=isN?leather:hair;
+  // torso with layered breastplate, waist and shoulder pauldrons
+  ball(sphere,arm,0,35,0,8,12,5);block(arm,0,36,0,13,16,8,1);
+  block(isN?green:steel,0,38,4,10.5,12,2.4);block(shadowSteel,0,38,5.4,2,10,1.1);block(gold,0,40,6.2,2.5,4,.7);
+  for(const side of [-1,1]){
+   ball(sphere,steel,side*9,44,0,5.8,5.2,5.5);block(shadowSteel,side*9,45,3.8,5.4,3.5,2);
+   rod(arm,[side*10,43,0],[side*13,29,1],3.7,3);ball(sphere,shadowSteel,side*13,28,1,3.2,3.2,3);
+   rod(steel,[side*13,27,1],[side*14,17,2],2.8,2.3);block(shadowSteel,side*14,21,3,5.5,7,3.5);
+   ball(sphere,leather,side*14,14,2,2.7,3,2.7);
+   rod(dark,[side*4,22,0],[side*4.8,9,0],3.3,2.8);block(steel,side*4.8,13,2.7,5.8,5.5,3);
+   rod(leather,[side*4.8,8,0],[side*5,3,2],2.6,2.3);block(dark,side*5,2,3,7.5,4,8);
+   for(let j=0;j<3;j++)ball(sphere,gold,side*(7+j*1.7),47-j*.7,5,.42,.42,.35);
+  }
+  block(leather,0,26,4,15,3,3);block(gold,0,26,5.8,3,3,1);
+  block(leather,-8,25,2,3.5,5,3);block(leather,8,25,2,3.5,5,3);
+  // neck and sculpted head
+  ball(sphere,skinMat,0,54,0,5.7,7,5);ball(sphere,skinMat,0,61,0,7.1,8.5,6);
+  ball(sphere,hairMat,0,67,-.5,7.4,4,6);
+  for(let j=0;j<5;j++)ball(sphere,hairMat,-5+j*2.5,67,3,2,2,2);
+  for(const side of [-1,1]){
+   ball(sphere,skinMat,side*5.7,55,0,1.2,2,1.2);
+   ball(sphere,M('#f0e5d5'),side*2.7,59,5.1,1.35,.72,.4);ball(sphere,M('#719db2'),side*2.7,59,5.45,.62,.65,.2);ball(sphere,dark,side*2.7,59,5.62,.28,.42,.12);
+   rod(hairMat,[side*1.4,61,5],[side*4,61.5,5],.45,.5);
+  }
+  ball(sphere,skinMat,0,57.4,5.4,.8,1.5,.9);rod(M('#754d43'),[-1.2,54.4,5.2],[1.2,54.4,5.2],.2,.2);
+  // layered cape and role-specific silhouette
+  if(!isM)block(leather,0,34,-4,9,19,3);
+  if(isN){if(a.role==='Кузнец'){block(leather,0,31,7,11,13,1.4);rod(shadowSteel,[15,25,0],[19,40,0],1.2,1.5);block(steel,19,40,0,5,3,3);}else if(a.role==='Травница'){block(green,0,32,7,10,12,1.3);for(let j=0;j<3;j++)rod(M('#86a75b'),[13+j,28,0],[16+j,39+j*2,0],.4,.4);}else{block(M('#a67a4d'),0,32,7,10,13,1.4);ball(sphere,gold,15,25,3,2,3,2);}}
+  else if(!isM){rod(leather,[16,18,1],[18,28,1],1,1);block(gold,18,29,1,5,1.3,1.3);block(lightSteel,18,41,1,2,20,.7);ball(new T.ConeGeometry(1,3,6),lightSteel,18,52,1,1,1,1);}
+  else for(const side of [-1,1])rod(monster,[side*4,65,0],[side*8,75,0],1.5,.2);
+  root.userData={phase:a.phase||0,model:root.children.slice()};return root;
+ }
+ let items=[];
+ function sync(){
+  const data=window._eldoria3dActors||[],seen=new Set();
+  data.forEach((a,i)=>{const key=a.kind+':'+i;seen.add(key);let o=items.find(v=>v.userData.key===key);if(!o){o=make(a);o.userData.key=key;items.push(o);}o.position.set(a.x,430-a.y,0);o.userData.phase=a.phase||0;});
+  items=items.filter(o=>{if(seen.has(o.userData.key))return true;scene.remove(o);return false;});
+ }
+ function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);}
+ addEventListener('resize',resize);
+ function frame(){requestAnimationFrame(frame);sync();renderer.render(scene,camera);}frame();
+ window._eldoria3dReady=true;
+}
+</script>
+</body></html>
