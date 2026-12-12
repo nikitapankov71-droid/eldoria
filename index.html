@@ -547,7 +547,7 @@ function defaultAppearance(){return{gender:'male',skin:'#d7ad87',eyes:'#5b9bca',
 function appearance(){hero.appearance=Object.assign(defaultAppearance(),hero.appearance||{});return hero.appearance;}
 drawPolyPerson=function(q,kind,color,phase){
  const a=kind==='hero'?appearance():null;if(!a){oldPerson(q,kind,color,phase);return;}
- const sx=a.build==='slim'?.88:a.build==='strong'?1.09:a.build==='heavy'?1.18:1,sy=a.build==='heavy'?.96:a.build==='slim'?1.04:1;
+ const baseX=a.build==='slim'?.88:a.build==='strong'?1.09:a.build==='heavy'?1.18:1;const sx=baseX*(a.gender==='female'?.95:1.02),sy=a.build==='heavy'?.96:a.build==='slim'?1.04:1;
  ctx.save();ctx.translate(q.x,q.y);ctx.scale(sx,sy);ctx.translate(-q.x,-q.y);oldPerson(q,kind,color,phase);ctx.restore();
  ctx.save();ctx.translate(q.x,q.y+Math.sin(phase)*1.6);
  const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.strokeStyle='#30251f';ctx.lineWidth=.65;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
@@ -565,8 +565,8 @@ drawPolyPerson=function(q,kind,color,phase){
  if(a.build==='strong'||a.build==='heavy'){poly([[-10,-35],[-15,-33],[-15,-28],[-9,-26],[-7,-31]],'#8f9da0');poly([[10,-35],[15,-33],[15,-28],[9,-26],[7,-31]],'#657b80');}
  ctx.restore();
 };
-const creator=$('create').querySelector('.dialog'),preview=document.createElement('div');preview.id='creatorPreview';preview.textContent='Предпросмотр внешности героя';creator.insertBefore(preview,$('begin'));
-function previewText(){preview.innerHTML='<span style="font-size:30px;margin-right:12px">🧝</span><span>Предпросмотр внешности · '+($('gender').value==='female'?'♀':'♂')+'<br><small>Параметры применятся к модели героя</small></span>';}
+const creator=$('create').querySelector('.dialog'),preview=document.createElement('div');preview.id='creatorPreview';preview.textContent='Настройки внешности героя';creator.insertBefore(preview,$('begin'));
+function previewText(){preview.innerHTML='<span style="font-size:30px;margin-right:12px">🧝</span><span>Настройки внешности · '+($('gender').value==='female'?'♀':'♂')+'<br><small>Параметры применятся к модели героя</small></span>';}
 ['gender','skin','eyes','hair','hairColor','build'].forEach(id=>$(id).addEventListener('change',previewText));
 const originalBegin=$('begin').onclick;$('begin').onclick=()=>{originalBegin();hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};update();};
 const originalUpdate=update;update=function(){appearance();originalUpdate();};
