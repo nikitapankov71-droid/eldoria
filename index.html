@@ -593,8 +593,8 @@ function paintPortrait(){
 }
 ['gender','skin','eyes','hair','hairColor','build'].forEach(id=>$(id).addEventListener('change',paintPortrait));
 const begin=$('begin');
-begin.addEventListener('click',()=>{if(typeof hero!=='undefined'){hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};if(typeof update==='function')update();}},{capture:true});
-$('new').addEventListener('click',()=>{['eldoria02','eldoria03','eldoria031','eldoria04','eldoria05'].forEach(k=>localStorage.removeItem(k));});
+const previousBegin=begin.onclick;begin.onclick=()=>{if(previousBegin)previousBegin();if(typeof hero!=='undefined'){hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};if(typeof update==='function')update();}};
+
 paintPortrait();
 })();
 </script></body></html>
