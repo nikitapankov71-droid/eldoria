@@ -60,18 +60,19 @@ function drawPolyPerson(q,kind,color,phase){
  const monster=kind==='monster',npc=kind==='npc',appearance=kind==='hero'?(hero.appearance||{}):{};
  const bob=Math.sin(phase)*1.15,walk=Math.sin(phase*1.7),stride=Math.sin(phase*1.7)*2.1;
  const skin=monster?'#a95b49':npc?(appearance.skin||'#c99d78'):(appearance.skin||'#d7ad87');
+ const skinLight=monster?'#d18a70':'#f0c7a2',skinShade=monster?'#673e39':'#986c59';
  const hair=monster?'#392c2b':npc?(appearance.hairColor||'#584435'):(appearance.hairColor||'#493a32');
  const cloth=monster?'#713d36':npc?(color||'#496d75'):(color||'#98744e');
  const metal=monster?'#75645c':npc?'#8c8d79':'#9aaab0';
  const dark=monster?'#382a29':'#242a2b';
  const width=kind==='hero'?(appearance.build==='slim'?.92:appearance.build==='strong'?1.09:appearance.build==='heavy'?1.17:1)*(appearance.gender==='female'?.97:1):npc?1.06:1.13;
  const height=kind==='hero'&&appearance.build==='heavy'?.98:npc?1.02:1.08;
- ctx.save();ctx.translate(q.x,q.y+bob);ctx.scale(width*1.22,height*1.22);
+ ctx.save();ctx.translate(q.x,q.y+bob);ctx.scale(width*1.42,height*1.42);
  ctx.imageSmoothingEnabled=true;
  const poly=(pts,fill,stroke='rgba(20,23,22,.58)',lw=.48)=>{
   ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
   if(typeof fill==='string'){ctx.fillStyle=fill;}else{ctx.fillStyle=fill;}
-  ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=Math.max(.28,lw*.72);ctx.stroke();}
  };
  const ellipse=(x,y,rx,ry,fill,stroke=null)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.55;ctx.stroke();}};
  const line=(pts,stroke,lw=1)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();};
@@ -162,52 +163,58 @@ function drawPolyPerson(q,kind,color,phase){
  poly([[-17,-21],[-13,-22],[-11,-18],[-14,-15],[-19,-17]],'#403a35');
  poly([[17,-21],[13,-22],[11,-18],[14,-15],[19,-17]],'#403a35');
  for(let i=0;i<3;i++){line([[-17+i*1.7,-19],[-16+i*1.7,-16]],'#bda77e',.55);line([[17-i*1.7,-19],[16-i*1.7,-16]],'#bda77e',.55);}
- // Neck, collar, jaw and multi-plane face.
+ // Neck, collar and softly modelled face. Curved silhouette replaces the harsh polygon mask.
  poly([[-4,-43],[-4,-48],[4,-48],[4,-42]],skin);
- poly([[-6,-48],[-4,-54],[0,-57],[5,-54],[7,-48],[4,-42],[-3,-42],[-7,-46]],skin);
- poly([[-6,-49],[-4,-55],[0,-58],[5,-55],[7,-50],[3,-52],[-2,-52]],hair);
- poly([[-6,-49],[-3,-52],[-1,-50],[-2,-44],[-5,-45]],'#ffffff22','#ffffff08',.3);
- poly([[1,-52],[5,-52],[6,-47],[2,-44]],'#00000018','#ffffff08',.3);
- poly([[-5,-47],[-2,-45],[0,-46],[-1,-43],[-4,-44]],'#b77f68','#7e5144',.35);
- poly([[1,-46],[4,-48],[5,-45],[2,-43]],'#8b5e4d','#68483d',.35);
- // Brows, eyes, iris, highlights and nose planes.
- poly([[-5,-50],[-2,-51],[0,-50],[-2,-49]],hair);
- poly([[1,-50],[4,-51],[6,-49],[3,-49]],hair);
- const eye=monster?'#f05d50':npc?(appearance.eyes||'#6e8d70'):(appearance.eyes||'#7da7bd');
- poly([[-4,-49],[-2,-50],[0,-49],[-2,-48]],'#eee5d4',null);
- poly([[1,-49],[3,-50],[5,-49],[3,-48]],'#eee5d4',null);
- ellipse(-2,-49,0.72,.9,eye);ellipse(3,-49,.72,.9,eye);
- ellipse(-2,-49,.28,.55,'#172020');ellipse(3,-49,.28,.55,'#172020');
- ellipse(-2.2,-49.3,.2,.2,'#ffffff');ellipse(2.8,-49.3,.2,.2,'#ffffff');
- poly([[0,-49],[1,-46],[0,-45],[-1,-46]],'#c18c72','#8b604e',.3);
- line([[-2,-43],[0,-42],[2,-43]],'#68483e',.65);
+ ctx.save();
+ const faceGrad=ctx.createLinearGradient(-7,-55,8,-41);
+ faceGrad.addColorStop(0,skinLight);faceGrad.addColorStop(.52,skin);faceGrad.addColorStop(1,skinShade);
+ ctx.beginPath();ctx.moveTo(-6,-53);ctx.quadraticCurveTo(-7,-57,-2,-58);
+ ctx.quadraticCurveTo(4,-59,7,-54);ctx.lineTo(7,-48);
+ ctx.quadraticCurveTo(6,-43,2,-41);ctx.quadraticCurveTo(0,-40,-2,-42);
+ ctx.quadraticCurveTo(-7,-44,-7,-49);ctx.closePath();
+ ctx.fillStyle=faceGrad;ctx.fill();ctx.strokeStyle='#483b34';ctx.lineWidth=.42;ctx.stroke();
+ // Subtle cheek planes and jaw shadow, kept translucent rather than hard-edged.
+ ctx.globalAlpha=.22;poly([[-6,-49],[-3,-47],[-4,-44],[-6,-46]],skinShade,null);poly([[6,-49],[3,-47],[4,-44],[6,-46]],skinShade,null);ctx.globalAlpha=1;
+ ctx.restore();
+ // Brows, inset eyes, iris, catchlights and a softly shaded nose.
+ poly([[-5,-51],[-2,-52],[0,-51],[-2,-50]],hair,null);
+ poly([[1,-51],[4,-52],[6,-50],[3,-50]],hair,null);
+ ctx.save();ctx.shadowColor='#44342e';ctx.shadowBlur=.8;
+ ellipse(-2,-49,.95,.62,'#f1e8d8');ellipse(3,-49,.95,.62,'#f1e8d8');ctx.restore();
+ ellipse(-2,-49,.43,.54,monster?'#f05d50':npc?(appearance.eyes||'#6e8d70'):(appearance.eyes||'#7da7bd'));
+ ellipse(3,-49,.43,.54,monster?'#f05d50':npc?(appearance.eyes||'#6e8d70'):(appearance.eyes||'#7da7bd'));
+ ellipse(-2,-49,.2,.4,'#172020');ellipse(3,-49,.2,.4,'#172020');
+ ellipse(-2.12,-49.2,.17,.17,'#ffffff');ellipse(2.88,-49.2,.17,.17,'#ffffff');
+ line([[-1,-48],[0,-45],[1,-45]],'#a87460',.55);
+ line([[-2,-43],[0,-42.5],[2,-43]],'#87594d',.5);
  // Ears and small ear details.
  poly([[-7,-49],[-9,-48],[-8,-44],[-5,-45]],skin);
  poly([[7,-49],[9,-48],[8,-44],[5,-45]],skin);
  line([[-8,-47],[-7,-46]],'#875e4d',.55);line([[8,-47],[7,-46]],'#875e4d',.55);
- // Hair cap and hairstyle silhouette.
+ // Hair: rounded silhouette with layered strands and natural highlights.
  if(!monster){
-  poly([[-7,-51],[-7,-56],[-3,-60],[2,-60],[7,-56],[8,-51],[4,-53],[0,-54],[-4,-52]],hair);
-  poly([[-6,-55],[-3,-59],[1,-59],[-1,-55],[-4,-53]],'#ffffff20','#ffffff08',.25);
-  poly([[1,-58],[5,-56],[7,-53],[3,-54]],'#00000028','#ffffff08',.25);
+  ctx.save();
+  ctx.beginPath();ctx.moveTo(-7,-51);ctx.quadraticCurveTo(-10,-57,-4,-60);
+  ctx.quadraticCurveTo(2,-63,7,-57);ctx.quadraticCurveTo(10,-54,7,-51);
+  ctx.quadraticCurveTo(1,-55,-3,-53);ctx.closePath();
+  const hg=ctx.createLinearGradient(-5,-61,5,-50);hg.addColorStop(0,'#8b7058');hg.addColorStop(.35,hair);hg.addColorStop(1,'#211d1b');
+  ctx.fillStyle=hg;ctx.fill();ctx.strokeStyle='#332923';ctx.lineWidth=.55;ctx.stroke();
+  line([[-5,-57],[-2,-59],[2,-59]],'#ffffff35',.7);
   if(kind==='hero'){
    if(appearance.hair==='long'){poly([[-7,-52],[-10,-49],[-10,-34],[-7,-30],[-5,-43]],hair);poly([[6,-52],[10,-49],[10,-34],[7,-30],[5,-43]],hair);}
    else if(appearance.hair==='ponytail'){poly([[6,-55],[10,-54],[14,-49],[13,-45],[9,-48]],hair);poly([[11,-48],[15,-46],[16,-37],[12,-34],[10,-42]],hair);}
    else if(appearance.hair==='braid'){poly([[-7,-52],[-10,-48],[-9,-41],[-6,-39],[-5,-45]],hair);for(let i=0;i<4;i++)poly([[-10,-43+i*2],[-7,-45+i*2],[-6,-42+i*2],[-9,-40+i*2]],i%2?'#9b7955':hair);}
    else if(appearance.hair==='shaved'){poly([[-6,-56],[-3,-58],[3,-58],[6,-55],[3,-54],[-3,-54]],'#756e65');}
    else{poly([[-7,-55],[-4,-59],[0,-60],[4,-58],[7,-54],[3,-55],[-2,-56]],hair);}
-  }else{
-   // NPC headwear varies by profession and gives silhouettes individual identity.
-   if(npc){
-    if(color==='#8b7765'){poly([[-9,-55],[-5,-61],[4,-61],[9,-55],[7,-53],[-8,-53]],'#65513c');poly([[-10,-54],[-5,-57],[6,-57],[10,-54],[8,-52],[-9,-52]],'#ad8757');}
-    else if(color==='#4d9266'){poly([[-8,-55],[-5,-60],[2,-61],[7,-57],[6,-54],[-7,-53]],'#4e6840');poly([[-7,-57],[-2,-60],[4,-58],[1,-55]],'#b4a36a');}
-    else{poly([[-9,-55],[-5,-60],[4,-60],[9,-55],[6,-53],[-7,-53]],'#4a5660');poly([[-11,-54],[-4,-56],[7,-56],[10,-54],[8,-52],[-9,-52]],'#b48a5a');}
-   }
+  }else if(npc){
+   if(color==='#8b7765'){poly([[-9,-55],[-5,-61],[4,-61],[9,-55],[7,-53],[-8,-53]],'#65513c');poly([[-10,-54],[-5,-57],[6,-57],[10,-54],[8,-52],[-9,-52]],'#ad8757');}
+   else if(color==='#4d9266'){poly([[-8,-55],[-5,-60],[2,-61],[7,-57],[6,-54],[-7,-53]],'#4e6840');poly([[-7,-57],[-2,-60],[4,-58],[1,-55]],'#b4a36a');}
+   else{poly([[-9,-55],[-5,-60],[4,-60],[9,-55],[6,-53],[-7,-53]],'#4a5660');poly([[-11,-54],[-4,-56],[7,-56],[10,-54],[8,-52],[-9,-52]],'#b48a5a');}
   }
+  ctx.restore();
  }else{
   poly([[-7,-53],[-4,-59],[0,-62],[5,-59],[8,-53],[4,-55],[-4,-55]],'#4a302c');
   poly([[-5,-56],[-11,-64],[-3,-60]],'#e5d4bd');poly([[4,-56],[11,-64],[2,-60]],'#e5d4bd');
-  poly([[-4,-48],[-1,-49],[-2,-46]],'#f05d50',null);poly([[2,-49],[5,-48],[4,-46]],'#f05d50',null);
   poly([[-3,-43],[0,-41],[4,-43],[1,-40]],'#e7d5c4');
  }
  // Profession-specific accessories and readable silhouettes.
