@@ -113,6 +113,7 @@ ctx.save();
 ctx.translate((canvas.width-640*scale)/2,(canvas.height-430*scale)/2);
 ctx.scale(scale,scale);
 const hp=iso(hero.x,hero.y);
+window._eldoria3dView={scale,ox:(canvas.width-640*scale)/2,oy:(canvas.height-430*scale)/2,dpr:Math.min(window.devicePixelRatio||1,2.5)};
 ctx.translate(320-hp.x,215-hp.y);
 let ground=regions[region].ground;
 for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
@@ -494,7 +495,7 @@ if(base){
  const cv=document.createElement('canvas');cv.id='character3d';base.insertAdjacentElement('afterend',cv);
  const renderer=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;
- const scene=new T.Scene(),camera=new T.OrthographicCamera(0,640,430,0,.1,500);camera.position.z=100;camera.lookAt(0,0,0);
+ const scene=new T.Scene();let camera;function setCamera(){camera=new T.OrthographicCamera(0,innerWidth,innerHeight,0,.1,500);camera.position.z=100;camera.lookAt(0,0,0);}setCamera();let gRoot=null;
  scene.add(new T.HemisphereLight(0xe5efff,0x51402f,2));
  const sun=new T.DirectionalLight(0xffe2bd,3);sun.position.set(-30,60,40);scene.add(sun);
  const rim=new T.DirectionalLight(0x9bc7ed,2);rim.position.set(35,25,-30);scene.add(rim);
@@ -541,10 +542,10 @@ if(base){
  let items=[];
  function sync(){
   const data=window._eldoria3dActors||[],seen=new Set();
-  data.forEach((a,i)=>{const key=a.kind+':'+i;seen.add(key);let o=items.find(v=>v.userData.key===key);if(!o){o=make(a);o.userData.key=key;items.push(o);}o.position.set(a.x,430-a.y,0);o.userData.phase=a.phase||0;});
+  const v=window._eldoria3dView||{scale:1,ox:0,oy:0,dpr:1};data.forEach((a,i)=>{const key=a.kind+':'+i;seen.add(key);let o=items.find(v=>v.userData.key===key);if(!o){o=make(a);o.userData.key=key;items.push(o);}o.position.set((v.ox+v.scale*a.x)/v.dpr,innerHeight-(v.oy+v.scale*a.y)/v.dpr,0);o.scale.setScalar(v.scale/v.dpr);o.userData.phase=a.phase||0;});
   items=items.filter(o=>{if(seen.has(o.userData.key))return true;scene.remove(o);return false;});
  }
- function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);}
+ function resize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight,false);setCamera();}
  addEventListener('resize',resize);
  function frame(){requestAnimationFrame(frame);sync();renderer.render(scene,camera);}frame();
  window._eldoria3dReady=true;
