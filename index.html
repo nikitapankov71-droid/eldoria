@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Eldoria — версия 0.4.3</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Eldoria — версия 0.5</title>
 <style>
 :root{--bg:#101820;--panel:#1b2931;--panel2:#263943;--line:#455b63;--gold:#e1bd70;--muted:#a3b2b4;--green:#77c58a;--red:#df7770;--blue:#79a9dc;--safe-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101820;color:#eee9dc;font:14px system-ui,sans-serif;overscroll-behavior:none}body{touch-action:pan-x pan-y}.app{width:100%;height:100dvh;margin:0;padding:0;position:relative;overflow:hidden}.top,.side,.footer,.controls{display:none!important}.layout{display:block;width:100%;height:100%}.scene{position:absolute;inset:0;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden;background:#263b2d}.scenehead{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top,0px));left:10px;background:#101a20df;border:1px solid #6c7965;border-radius:10px;padding:8px 11px;box-shadow:0 3px 14px #0007;max-width:70vw}.scenehead b{color:var(--gold);font-size:13px}.scenehead .sub{font-size:11px}canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:manipulation;background:#263b2d}
@@ -10,8 +10,8 @@
 button,select,input{font:inherit;color:inherit;background:#344953;border:1px solid #60747b;border-radius:8px;padding:9px}button{cursor:pointer}button:disabled{opacity:.35;cursor:not-allowed}button:active{transform:translateY(1px)}.panel{background:linear-gradient(145deg,#202f38,#17232b);border:1px solid var(--line);border-radius:12px;padding:11px}.h{font-weight:900;color:var(--gold);letter-spacing:.6px;margin-bottom:7px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px}.stat{background:#101a20;padding:7px;border-radius:7px}.stat small{display:block;color:var(--muted)}.bar{height:7px;background:#3d494d;border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--green)}.slots{display:grid;grid-template-columns:1fr 1fr;gap:5px}.slot{background:#101b22;border:1px solid #3e535c;border-radius:7px;padding:6px;font-size:12px;min-height:42px;cursor:pointer}.slot b{display:block;color:var(--gold);font-size:10px;text-transform:uppercase}.actions{display:flex;flex-wrap:wrap;gap:6px}.log{max-height:180px;overflow:auto;background:#101a20;padding:8px;border-radius:7px;font-size:12px;line-height:1.55}.modal{position:fixed;inset:0;background:#05090de8;z-index:20;display:grid;place-items:center;padding:12px}.hidden{display:none!important}.dialog{width:min(650px,100%);max-height:calc(100dvh - 24px - var(--safe-bottom));overflow:auto;background:#1b2931;border:1px solid #71868a;border-radius:13px;padding:15px;box-shadow:0 16px 55px #000a}.dialog h2{color:var(--gold);margin:0 0 8px}.row{display:flex;align-items:center;gap:8px;margin:8px 0}.row label{width:105px;color:var(--muted)}.row input,.row select{flex:1;min-width:0}.wide{width:100%}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.item{background:#111c23;border:1px solid #40565f;border-radius:8px;padding:8px;margin:5px 0}.common{color:#d2d7d2}.uncommon{color:#78cb8b}.rare{color:#77b7f1}.epic{color:#c28cf0}.legendary{color:#f0c56c}.battlegrid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:10px 0}.cell{aspect-ratio:1/1;padding:0;border-radius:4px;background:#526d4d;border:1px solid #78906c;display:grid;place-items:center;font-size:clamp(12px,3vw,22px);position:relative}.cell.block{background:#555b4d}.cell.hero{background:#355d85;border-color:#a7d2f3}.cell.foe{background:#87463f;border-color:#e7a19a}.cell.selected{outline:3px solid var(--gold)}.battlehud{display:grid;grid-template-columns:1fr 1fr;gap:7px}.sub,small{color:var(--muted)}
 @media(min-width:800px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,90vw);border:1px solid #53615b;border-bottom:0;border-radius:16px 16px 0 0}.move-pad{left:max(20px,calc((100vw - 760px)/2))}}
 @media(max-height:520px){.building-action{bottom:calc(112px + var(--safe-bottom))}.bottom-nav{padding-top:4px;padding-bottom:calc(4px + var(--safe-bottom))}.nav-btn{min-height:47px}.move-pad{bottom:calc(65px + var(--safe-bottom))}.interact-hint{bottom:calc(120px + var(--safe-bottom))}.scenehead{top:5px}.top-hud{top:5px}}
-</style></head><body><div class="app">
-<div class="top"><div><div class="logo">ELDORIA</div><div class="sub">Фэнтезийная RPG · версия 0.4.3 · здания и детализированный мир</div></div><div class="actions"><button id="save">Сохранить</button><button id="new">Новая игра</button></div></div>
+</style><style>.creator-section{margin:12px 0 4px;padding-top:9px;border-top:1px solid #53675c;color:#e5c783;font-size:11px;font-weight:900;letter-spacing:1px}#creatorPreview{display:flex;align-items:center;justify-content:center;min-height:84px;margin:6px 0;background:radial-gradient(ellipse,#526b4c,#1b2926);border:1px solid #64735d;border-radius:10px;font-size:12px;color:#e6dfc9}.dialog:has(#gender){max-height:calc(100dvh - 14px);padding:12px}.dialog:has(#gender) .row{margin:5px 0}.dialog:has(#gender) .row label{width:105px;font-size:12px}.dialog:has(#gender) .row select{padding:7px;min-height:34px}</style></head><body><div class="app">
+<div class="top"><div><div class="logo">ELDORIA</div><div class="sub">Фэнтезийная RPG · версия 0.5 · мир и создание героя</div></div><div class="actions"><button id="save">Сохранить</button><button id="new">Новая игра</button></div></div>
 <div class="layout"><main class="panel scene"><div class="scenehead"><b id="regionTitle">Зелёные окраины</b><div class="sub" id="locationLine">Лесная тропа · день 1</div></div><canvas id="world" width="640" height="430"></canvas>
 <div class="top-hud"><div class="hud-chip"><strong id="hudHero">Эйран · Ур. 1</strong><div class="hud-line"><i id="hudHp" style="width:100%"></i></div><div class="hud-line hud-xp"><i id="hudXp" style="width:0%"></i></div></div><div class="hud-chip"><span>Монеты: </span><strong id="hudGold">25</strong></div></div>
 <div class="minimap-wrap"><div class="minimap-title">КАРТА · ВРАГИ</div><canvas id="minimap" width="144" height="112"></canvas><div class="map-legend"><span>● Ты</span><span>● Враг</span></div></div>
@@ -21,7 +21,7 @@ button,select,input{font:inherit;color:inherit;background:#344953;border:1px sol
 <section class="panel"><div class="h">СОСТОЯНИЕ ТЕЛА</div><div id="bodyParts" class="grid2"></div></section>
 <section class="panel"><div class="h">ЭКИПИРОВКА</div><div class="slots" id="gear"></div></section>
 <section class="panel"><div class="h">ДЕЙСТВИЯ</div><div class="actions"><button id="explore">Исследовать</button><button id="rest">Отдых</button><button id="bag">Рюкзак</button><button id="regions">Регионы</button><button id="town">Поселение</button><button id="quest">Задания</button></div></section>
-<section class="panel full"><div class="h">ЖУРНАЛ</div><div class="log" id="log">Ты прибыл в Эльдорию. На востоке виднеется дорога к деревне Тихолесье.</div></section></aside></div><div class="footer">ELDORIA 0.4.3 · детализированный мир и здания</div>
+<section class="panel full"><div class="h">ЖУРНАЛ</div><div class="log" id="log">Ты прибыл в Эльдорию. На востоке виднеется дорога к деревне Тихолесье.</div></section></aside></div><div class="footer">ELDORIA 0.5 · мир и создание героя</div>
 <div id="worldMapPanel" class="world-map-panel hidden"><div class="world-map-head"><div><b>КАРТА ЭЛЬДОРИИ</b><div class="sub" id="worldMapRegion">Зелёные окраины</div></div><span class="world-map-help">Нажми на клетку, чтобы проложить путь</span></div><canvas id="worldMapCanvas" width="800" height="800"></canvas><div class="world-map-legend"><span>🔵 Герой</span><span>🔴 Враги</span><span>🟡 NPC</span><span>🟢 Исследуемая местность</span></div></div><nav class="bottom-nav" aria-label="Основное меню">
 <button class="nav-btn" id="navMenu"><span class="ico">☰</span><span>Меню</span></button>
 <button class="nav-btn" id="navBag"><span class="ico">🎒</span><span>Рюкзак</span><span class="count" id="bagCount">0 предметов</span></button>
@@ -29,7 +29,13 @@ button,select,input{font:inherit;color:inherit;background:#344953;border:1px sol
 <button class="nav-btn" id="navNpc"><span class="ico">👥</span><span>NPC рядом</span><span class="count" id="npcCount">0 рядом</span></button>
 <button class="nav-btn" id="navMap"><span class="ico">🗺️</span><span>Карта</span></button><button class="nav-btn" id="navDungeon" onclick="v04DungeonOpen()"><span class="ico">⛏️</span><span>Подземелье</span></button>
 </nav></div>
-<div class="modal" id="create"><div class="dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><button class="wide" id="begin">Начать приключение</button></div></div>
+<div class="modal" id="create"><div class="dialog"><h2>Создание героя</h2><p class="sub">Выбери расу и путь. Начальные параметры зависят от расы.</p><div class="row"><label>Имя</label><input id="name" value="Эйран" maxlength="18"></div><div class="row"><label>Раса</label><select id="race"><option>Человек</option><option>Эльф</option><option>Дварф</option><option>Орк</option><option>Демонид</option><option>Ящеролюд</option></select></div><div class="row"><label>Путь</label><select id="class"><option>Воин</option><option>Следопыт</option><option>Маг</option></select></div><div class="creator-section">ВНЕШНОСТЬ ГЕРОЯ</div>
+<div class="row"><label>Пол</label><select id="gender"><option value="male">Мужской</option><option value="female">Женский</option></select></div>
+<div class="row"><label>Цвет кожи</label><select id="skin"><option value="#f0c9a5">Светлый</option><option value="#d7ad87" selected>Персиковый</option><option value="#b9825d">Смуглый</option><option value="#86563f">Тёмный</option><option value="#e2b9a0">Розоватый</option></select></div>
+<div class="row"><label>Цвет глаз</label><select id="eyes"><option value="#5b9bca">Голубой</option><option value="#4b8a54">Зелёный</option><option value="#8b6943">Карий</option><option value="#8c9ca5">Серый</option><option value="#b5a34d">Янтарный</option><option value="#6d55a5">Фиолетовый</option></select></div>
+<div class="row"><label>Причёска</label><select id="hair"><option value="short">Короткая</option><option value="long">Длинная</option><option value="ponytail">Хвост</option><option value="braid">Коса</option><option value="shaved">Бритая</option></select></div>
+<div class="row"><label>Цвет волос</label><select id="hairColor"><option value="#3b2b25">Чёрный</option><option value="#68452f">Каштановый</option><option value="#a87942">Русый</option><option value="#d4b36b">Блонд</option><option value="#a94f3f">Рыжий</option><option value="#c7cbd0">Седой</option><option value="#704f9a">Фиолетовый</option></select></div>
+<div class="row"><label>Телосложение</label><select id="build"><option value="slim">Стройное</option><option value="average" selected>Среднее</option><option value="strong">Крепкое</option><option value="heavy">Массивное</option></select></div><button class="wide" id="begin">Начать приключение</button></div></div>
 <div class="modal hidden" id="modal"><div class="dialog"><div id="content"></div><button class="wide" id="close" style="margin-top:9px">Закрыть</button></div></div>
 <script>
 const $=id=>document.getElementById(id),canvas=$('world'),ctx=canvas.getContext('2d'),mini=$('minimap'),mctx=mini.getContext('2d');const parts=['Голова','Грудь','Левая рука','Правая рука','Левая нога','Правая нога'];const slots=['Шлем','Маска','Грудь','Руки','Ноги','Амулет','Кольцо 1','Кольцо 2','Оружие 1','Оружие 2','Рюкзак'];
@@ -199,11 +205,17 @@ const hp=iso(hero.x,hero.y);
 ctx.translate(320-hp.x,215-hp.y);
 let ground=regions[region].ground;
 for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){
- let p=iso(x,y);diamond(p,((x*7+y*3)%6===0)?'#ffffff0b':ground);
- if((x*13+y*9)%19===0){ctx.fillStyle='#34583b';ctx.fillRect(p.x-5,p.y-17,10,17);ctx.fillStyle='#76a65a';ctx.fillRect(p.x-11,p.y-27,22,14)}
- if((x*5+y*11)%27===0){ctx.fillStyle='#858477';ctx.fillRect(p.x-7,p.y-5,14,7)}
+ let p=iso(x,y);const seed=(x*92821+y*68917+region*31337)>>>0;const rand=n=>((seed+n*7919)%997)/997;
+ const palette=region===2?['#405d50','#4d705e','#3d594d']:region===3?['#78898a','#87999a','#687b80']:region===4?['#79513f','#8a5b43','#694638']:region===1?['#887653','#9b875f','#786a4d']:['#55794b','#5d804d','#4c7045'];
+ diamond(p,palette[Math.floor(rand(1)*palette.length)]);
+ ctx.fillStyle='#d5e0a014';ctx.beginPath();ctx.moveTo(p.x-20,p.y+13);ctx.lineTo(p.x-3,p.y+5);ctx.lineTo(p.x+18,p.y+16);ctx.lineTo(p.x+2,p.y+25);ctx.closePath();ctx.fill();
+ if(rand(2)>.35){ctx.strokeStyle=region===3?'#dce4df55':'#a9c77a77';ctx.lineWidth=.8;for(let k=0;k<3;k++){let gx=p.x-12+rand(3+k)*23,gy=p.y+9+rand(7+k)*10;ctx.beginPath();ctx.moveTo(gx,gy);ctx.lineTo(gx-2,gy-4-rand(11+k)*4);ctx.moveTo(gx,gy);ctx.lineTo(gx+2,gy-3-rand(15+k)*4);ctx.stroke();}}
+ if((x*13+y*9)%19===0){ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(p.x,p.y-4,14,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#31563a';ctx.beginPath();ctx.moveTo(p.x-5,p.y-6);ctx.lineTo(p.x-9,p.y-24);ctx.lineTo(p.x-3,p.y-39);ctx.lineTo(p.x+3,p.y-26);ctx.lineTo(p.x+9,p.y-37);ctx.lineTo(p.x+13,p.y-18);ctx.lineTo(p.x+7,p.y-5);ctx.closePath();ctx.fill();ctx.fillStyle='#719957';ctx.beginPath();ctx.moveTo(p.x-7,p.y-22);ctx.lineTo(p.x-4,p.y-39);ctx.lineTo(p.x+2,p.y-30);ctx.lineTo(p.x+7,p.y-38);ctx.lineTo(p.x+10,p.y-19);ctx.closePath();ctx.fill();ctx.fillStyle='#9ab46a';ctx.beginPath();ctx.arc(p.x-4,p.y-27,4,0,Math.PI*2);ctx.fill();}
+ if((x*5+y*11)%27===0){ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(p.x,p.y-2,10,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=region===3?'#aab8bb':'#858477';ctx.beginPath();ctx.moveTo(p.x-10,p.y-3);ctx.lineTo(p.x-6,p.y-12);ctx.lineTo(p.x+1,p.y-16);ctx.lineTo(p.x+10,p.y-8);ctx.lineTo(p.x+8,p.y-2);ctx.closePath();ctx.fill();ctx.fillStyle='#ffffff35';ctx.beginPath();ctx.moveTo(p.x-6,p.y-11);ctx.lineTo(p.x+1,p.y-16);ctx.lineTo(p.x+3,p.y-9);ctx.closePath();ctx.fill();}
+ if((x*17+y*23)%31===0){ctx.fillStyle='#e7d18a';ctx.beginPath();ctx.arc(p.x-8,p.y+5,2,0,Math.PI*2);ctx.arc(p.x-4,p.y+3,2,0,Math.PI*2);ctx.arc(p.x-6,p.y,2,0,Math.PI*2);ctx.fill();}
 }
-ctx.strokeStyle='#c1a477';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(iso(1,10).x,iso(1,6).y+3);ctx.lineTo(iso(18,10).x,iso(10,6).y+3);ctx.stroke();
+const roadPts=[[1,10],[4,10],[6,9],[8,8],[11,8],[14,9],[18,10]].map(([x,y])=>iso(x,y));ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#3f4433';ctx.lineWidth=17;ctx.beginPath();roadPts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y+12):ctx.moveTo(p.x,p.y+12));ctx.stroke();ctx.strokeStyle='#b49a6c';ctx.lineWidth=11;ctx.beginPath();roadPts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y+10):ctx.moveTo(p.x,p.y+10));ctx.stroke();ctx.strokeStyle='#d2bc8c';ctx.lineWidth=1.5;ctx.setLineDash([5,8]);ctx.beginPath();roadPts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y+8):ctx.moveTo(p.x,p.y+8));ctx.stroke();ctx.setLineDash([]);
+if(region===0||region===2){ctx.strokeStyle='#263f48';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(iso(2,1).x,iso(2,1).y);ctx.bezierCurveTo(iso(5,3).x,iso(5,3).y+20,iso(4,7).x,iso(4,7).y,iso(7,11).x,iso(7,11).y);ctx.bezierCurveTo(iso(9,14).x,iso(9,14).y,iso(8,17).x,iso(8,17).y,iso(11,19).x,iso(11,19).y);ctx.stroke();ctx.strokeStyle='#6ba6a2';ctx.lineWidth=4;ctx.stroke();ctx.strokeStyle='#b5d8c566';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(iso(2,1).x,iso(2,1).y-1);ctx.bezierCurveTo(iso(5,3).x,iso(5,3).y+18,iso(4,7).x,iso(4,7).y-2,iso(7,11).x,iso(7,11).y-1);ctx.stroke();}
 // Village props and detailed low-poly characters
 if(region===0){buildings.forEach(drawLowPolyBuilding);}
  if(region===0){
@@ -527,4 +539,42 @@ window.move=(dx,dy)=>{stopWalk();oldMove(dx,dy);};
 window.v04DungeonOpen=window.v04DungeonOpen||(()=>alert('Подземелье загружается. Обнови страницу.'));
 })();
 </script>
-</body></html>
+<style>.v05-swatch{height:22px;border:1px solid #ffffff55;border-radius:6px}</style>
+<script>
+(()=>{'use strict';
+const oldPerson=drawPolyPerson;
+function defaultAppearance(){return{gender:'male',skin:'#d7ad87',eyes:'#5b9bca',hair:'short',hairColor:'#3b2b25',build:'average'};}
+function appearance(){hero.appearance=Object.assign(defaultAppearance(),hero.appearance||{});return hero.appearance;}
+drawPolyPerson=function(q,kind,color,phase){
+ const a=kind==='hero'?appearance():null;if(!a){oldPerson(q,kind,color,phase);return;}
+ const sx=a.build==='slim'?.88:a.build==='strong'?1.09:a.build==='heavy'?1.18:1,sy=a.build==='heavy'?.96:a.build==='slim'?1.04:1;
+ ctx.save();ctx.translate(q.x,q.y);ctx.scale(sx,sy);ctx.translate(-q.x,-q.y);oldPerson(q,kind,color,phase);ctx.restore();
+ ctx.save();ctx.translate(q.x,q.y+Math.sin(phase)*1.6);
+ const poly=(pts,fill)=>{ctx.fillStyle=fill;ctx.strokeStyle='#30251f';ctx.lineWidth=.65;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();};
+ poly([[-6,-50],[-4,-55],[1,-57],[6,-53],[7,-46],[3,-41],[-4,-42],[-7,-46]],a.skin);
+ poly([[-5,-48],[-2,-45],[-4,-43],[-6,-46]],'#ffffff22');poly([[1,-50],[5,-51],[6,-46],[2,-44]],'#00000012');
+ ctx.fillStyle=a.eyes;ctx.beginPath();ctx.ellipse(-3,-48,1.35,1.05,0,0,Math.PI*2);ctx.ellipse(3,-48,1.35,1.05,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#17191a';ctx.beginPath();ctx.arc(-3,-48,.55,0,Math.PI*2);ctx.arc(3,-48,.55,0,Math.PI*2);ctx.fill();
+ const hc=a.hairColor;
+ if(a.hair!=='shaved'){poly([[-7,-51],[-6,-56],[-2,-59],[3,-58],[7,-54],[8,-50],[4,-52],[1,-54],[-3,-53]],hc);
+ if(a.hair==='long'){poly([[-7,-51],[-9,-49],[-9,-35],[-6,-32],[-5,-46]],hc);poly([[6,-51],[9,-48],[10,-35],[7,-32],[6,-45]],hc);}
+ if(a.hair==='ponytail'){poly([[6,-54],[11,-52],[13,-44],[10,-42],[8,-49]],hc);poly([[7,-49],[12,-47],[14,-39],[11,-36],[8,-43]],hc);}
+ if(a.hair==='braid'){poly([[-7,-49],[-10,-44],[-9,-38],[-6,-36],[-5,-44]],hc);poly([[-9,-39],[-7,-37],[-8,-33],[-10,-34]],hc);}
+ if(a.gender==='female'&&a.hair==='short')poly([[-7,-52],[-5,-58],[1,-60],[7,-55],[8,-50],[4,-53],[0,-55],[-4,-53]],hc);
+ }else poly([[-6,-55],[-3,-58],[3,-58],[6,-54],[3,-53],[-3,-53]],hc);
+ if(a.build==='strong'||a.build==='heavy'){poly([[-10,-35],[-15,-33],[-15,-28],[-9,-26],[-7,-31]],'#8f9da0');poly([[10,-35],[15,-33],[15,-28],[9,-26],[7,-31]],'#657b80');}
+ ctx.restore();
+};
+const creator=$('create').querySelector('.dialog'),preview=document.createElement('div');preview.id='creatorPreview';preview.textContent='Предпросмотр внешности героя';creator.insertBefore(preview,$('begin'));
+function previewText(){preview.innerHTML='<span style="font-size:30px;margin-right:12px">🧝</span><span>Предпросмотр внешности · '+($('gender').value==='female'?'♀':'♂')+'<br><small>Параметры применятся к модели героя</small></span>';}
+['gender','skin','eyes','hair','hairColor','build'].forEach(id=>$(id).addEventListener('change',previewText));
+const originalBegin=$('begin').onclick;$('begin').onclick=()=>{originalBegin();hero.appearance={gender:$('gender').value,skin:$('skin').value,eyes:$('eyes').value,hair:$('hair').value,hairColor:$('hairColor').value,build:$('build').value};update();};
+const originalUpdate=update;update=function(){appearance();originalUpdate();};
+$('save').addEventListener('click',()=>{try{const raw=localStorage.getItem('eldoria04');if(raw){const data=JSON.parse(raw);data.hero=hero;data.version='0.5';localStorage.setItem('eldoria04',JSON.stringify(data));}}catch(e){}});
+function terrainDetails(){const scale=Math.max(canvas.width/640,canvas.height/430)*.78;ctx.save();ctx.translate((canvas.width-640*scale)/2,(canvas.height-430*scale)/2);ctx.scale(scale,scale);const hp=iso(hero.x,hero.y);ctx.translate(320-hp.x,215-hp.y);
+for(let y=0;y<WORLD_SIZE;y++)for(let x=0;x<WORLD_SIZE;x++){const p=iso(x,y),seed=(x*31+y*67+region*17)%37;if(seed===4||seed===17){ctx.strokeStyle=region===3?'#d9e0dc66':'#d7c58b77';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(p.x-8,p.y+10);ctx.lineTo(p.x-2,p.y+7);ctx.lineTo(p.x+4,p.y+11);ctx.stroke();}if(seed===9){ctx.fillStyle='#e3d18a';ctx.beginPath();ctx.arc(p.x+9,p.y+8,1.7,0,Math.PI*2);ctx.arc(p.x+12,p.y+6,1.5,0,Math.PI*2);ctx.arc(p.x+7,p.y+5,1.5,0,Math.PI*2);ctx.fill();}}
+ctx.restore();}
+const oldDraw=draw;draw=function(){oldDraw();if(!insideBuilding)terrainDetails();};
+appearance();previewText();
+})();
+</script></body></html>
